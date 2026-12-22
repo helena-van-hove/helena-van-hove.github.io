@@ -1,0 +1,290 @@
+---
+import Stamp from "./Stamp.astro";
+import Postmark from "./Postmark.astro";
+import { projects } from "../data/projects.js";
+---
+
+<section class="hero" aria-label="Selected work">
+    <h1>
+        <span class="my">My</span>
+        <span class="word" aria-label="portfolio">
+            {[..."Portfolio"].map((letter, i) => (
+                <span aria-hidden="true" style={`--i:${i}`}>{letter}</span>
+            ))}
+        </span>
+    </h1>
+
+    <div class="intro">
+        <p>
+            I merge UX, design and code to create interactive and animated
+            digital experiences.
+        </p>
+        <a class="button" href="/projects/">View projects</a>
+    </div>
+
+    <ul class="stamps" aria-label="Selected work">
+        {
+            projects.map((project, i) => (
+                <li style={`--i:${i}`} data-color={project.color}>
+                    <a href={`/projects/#${project.slug}`} draggable="false">
+                        <Stamp
+                            src={project.image}
+                            alt={project.alt}
+                            title={project.title}
+                            kind={project.kind}
+                            eager
+                        />
+                    </a>
+                </li>
+            ))
+        }
+    </ul>
+
+    <div class="mark"><Postmark id="hero-mark" /></div>
+    <p class="hint">Go on, drag the stamps. I'll tidy up later.</p>
+</section>
+
+<script>
+    import "../scripts/stamps.js";
+</script>
+
+<style>
+    .hero {
+        /* one unit that respects both the width and the height of the window */
+        --u: min(1vw, 1.75svh);
+        position: relative;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        height: 100svh;
+        min-height: 34rem;
+        padding: 6.5rem var(--gutter) 0;
+        overflow: hidden;
+        background: var(--hero-color, var(--sky));
+        transition: background-color 0.6s var(--smooth);
+    }
+
+    h1 {
+        display: contents;
+    }
+
+    .my {
+        font-size: calc(var(--u) * 9);
+        line-height: 0.9;
+        margin-left: -0.04em;
+    }
+
+    .word {
+        grid-row: 3;
+        justify-self: center;
+        display: flex;
+        font-size: calc(var(--u) * 17.4);
+        line-height: 1;
+        margin-bottom: 0.05em;
+    }
+
+    .word span {
+        animation: rise 0.9s var(--smooth) calc(var(--i) * 45ms) backwards;
+    }
+
+    .intro {
+        grid-row: 2;
+        display: grid;
+        gap: 1.5rem;
+        justify-items: start;
+        width: min(27vw, 23rem);
+        margin-block: calc(var(--u) * 3.5) auto;
+        font-size: clamp(1rem, 1.35vw, 1.25rem);
+    }
+
+    .stamps {
+        list-style: none;
+        padding: 0;
+    }
+
+    li {
+        position: absolute;
+        width: calc(var(--u) * var(--size));
+        translate: var(--x, 0px) var(--y, 0px);
+        rotate: calc(var(--tilt) + var(--swing, 0deg));
+        transition: rotate 0.5s var(--bounce);
+        animation: slap 0.7s var(--bounce) calc(0.35s + var(--i) * 0.16s) backwards;
+    }
+
+    li:nth-child(1) {
+        --size: 34;
+        --tilt: -5deg;
+        left: 34%;
+        top: 12%;
+    }
+
+    li:nth-child(2) {
+        --size: 29;
+        --tilt: 6deg;
+        right: 2.5%;
+        top: 19%;
+    }
+
+    li:nth-child(3) {
+        --size: 25;
+        --tilt: -2deg;
+        right: 32%;
+        top: 47%;
+    }
+
+    li a {
+        display: block;
+        text-decoration: none;
+        transition: scale 0.45s var(--bounce);
+    }
+
+    li:is(:hover, :focus-within) a {
+        scale: 1.05;
+    }
+
+    .mark {
+        position: absolute;
+        left: calc(34% - var(--u) * 6);
+        top: 13%;
+        width: calc(var(--u) * 13);
+        rotate: -12deg;
+        pointer-events: none;
+        animation: slap 0.6s var(--bounce) 1s backwards;
+    }
+
+    .hint {
+        display: none;
+    }
+
+    @media (pointer: fine) and (min-width: 48rem) {
+        .hint {
+            position: absolute;
+            right: var(--gutter);
+            top: 5rem;
+            display: block;
+            font-size: 0.875rem;
+        }
+
+        li a {
+            cursor: grab;
+        }
+
+        li.dragging a {
+            cursor: grabbing;
+        }
+
+        li.dragging {
+            transition: none;
+        }
+    }
+
+    /* Upright tablets: bigger stamps to fill the taller screen */
+    @media (min-width: 48rem) and (max-aspect-ratio: 1 / 1) {
+        li:nth-child(1) {
+            --size: 56;
+            left: auto;
+            right: 4%;
+            top: 12%;
+        }
+
+        li:nth-child(2) {
+            --size: 50;
+            left: 5%;
+            right: auto;
+            top: 44%;
+        }
+
+        li:nth-child(3) {
+            --size: 45;
+            right: 4%;
+            top: 58%;
+        }
+
+        .mark {
+            left: auto;
+            right: 14%;
+            top: 42%;
+            width: calc(var(--u) * 18);
+        }
+    }
+
+    /* Phones: the stamps become a swipeable strip */
+    @media (max-width: 47.99rem) {
+        .hero {
+            --u: 1vw;
+            height: auto;
+            min-height: 100svh;
+            grid-template-rows: auto;
+            align-content: start;
+            grid-template-columns: minmax(0, 1fr);
+            padding-top: 6rem;
+        }
+
+        .my {
+            grid-row: 1;
+            font-size: 16.8vw;
+        }
+
+        .word {
+            grid-row: 2;
+            justify-self: start;
+            font-size: 16.8vw;
+        }
+
+        .stamps {
+            grid-row: 3;
+            display: flex;
+            gap: 5vw;
+            margin: 0 calc(var(--gutter) * -1);
+            padding: 2rem 11vw 2.25rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
+
+        li,
+        li:nth-child(n) {
+            --size: 78;
+            position: static;
+            translate: none;
+            flex: none;
+            scroll-snap-align: center;
+        }
+
+        li:nth-child(1) {
+            --tilt: -3deg;
+        }
+
+        li:nth-child(2) {
+            --tilt: 3deg;
+        }
+
+        .intro {
+            grid-row: 4;
+            width: 100%;
+            margin: 0 0 2.5rem;
+            padding-right: 18vw;
+            font-size: 1.0625rem;
+        }
+
+        .mark {
+            left: auto;
+            right: 4vw;
+            top: auto;
+            bottom: 1.75rem;
+            width: 26vw;
+        }
+    }
+
+    @keyframes rise {
+        from {
+            transform: translateY(110%);
+        }
+    }
+
+    @keyframes slap {
+        from {
+            opacity: 0;
+            transform: scale(1.7) rotate(14deg);
+        }
+    }
+</style>

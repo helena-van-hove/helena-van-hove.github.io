@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-const pageTitle = "Home Page";
+import Hero from "../components/Hero.astro";
+import Contact from "../components/Contact.astro";
 ---
 
-<BaseLayout pageTitle={pageTitle}>
-	<h2>My awesome blog subtitle</h2>
+<BaseLayout pageTitle="Helena Van Hove | Portfolio">
+    <Hero />
+    <Contact />
 </BaseLayout>

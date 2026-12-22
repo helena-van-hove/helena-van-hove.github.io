@@ -1,0 +1,78 @@
+---
+// A postage stamp: perforated paper around a picture.
+const { src, alt = "", title, kind, eager = false } = Astro.props;
+---
+
+<span class="stamp">
+    <span class="paper">
+        <img
+            src={src}
+            alt={alt}
+            width="1600"
+            height="1000"
+            draggable="false"
+            loading={eager ? "eager" : "lazy"}
+        />
+        {
+            title && (
+                <span class="caption">
+                    <strong>{title}</strong>
+                    <span>{kind}</span>
+                </span>
+            )
+        }
+    </span>
+</span>
+
+<style>
+    .stamp {
+        display: block;
+        container-type: inline-size;
+        filter: drop-shadow(0 0.6rem 0.7rem rgb(82 3 69 / 0.28));
+    }
+
+    .paper {
+        --hole: 1.45cqi;
+        --step: 5cqi;
+        display: block;
+        padding: 4.2cqi;
+        background: #fffaf0;
+        color: var(--plum);
+        mask:
+            radial-gradient(circle var(--hole) at 50% 0, #0000 96%, #000) 0 0 /
+                var(--step) 100% round,
+            radial-gradient(circle var(--hole) at 50% 100%, #0000 96%, #000) 0 0 /
+                var(--step) 100% round,
+            radial-gradient(circle var(--hole) at 0 50%, #0000 96%, #000) 0 0 /
+                100% var(--step) round,
+            radial-gradient(circle var(--hole) at 100% 50%, #0000 96%, #000) 0 0 /
+                100% var(--step) round;
+        mask-composite: intersect;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        user-select: none;
+    }
+
+    .caption {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1em;
+        padding-top: 3cqi;
+        font-size: max(0.8125rem, 3.4cqi);
+        line-height: 1.15;
+    }
+
+    .caption strong {
+        font: 400 1.25em / 1.1 var(--font-display);
+    }
+
+    .caption span {
+        text-align: right;
+    }
+</style>

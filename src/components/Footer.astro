@@ -1,17 +1,17 @@
----
-import Social from "./Social.astro";
----
+<footer>
+    <p>© {new Date().getFullYear()} Helena Van Hove</p>
+    <p>Designed, coded and stamped by hand.</p>
+</footer>
 
 <style>
     footer {
         display: flex;
-        gap: 1rem;
-        margin-top: 2rem;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.25rem 2rem;
+        padding: 1.25rem var(--gutter);
+        background: var(--aubergine);
+        color: var(--cream);
+        font-size: 0.875rem;
     }
 </style>
-
-<footer>
-    <Social platform="twitter" username="astrodotbuild" />
-    <Social platform="github" username="withastro" />
-    <Social platform="youtube" username="astrodotbuild" />
-</footer>

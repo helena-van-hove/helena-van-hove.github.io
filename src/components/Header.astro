@@ -1,11 +1,70 @@
 ---
-import Menu from "./Menu.astro";
-import Navigation from "./Navigation.astro";
+const links = [
+    { href: "/projects/", label: "Projects" },
+    { href: "/about/", label: "About me" },
+    { href: "/photography/", label: "Photography" },
+];
+const path = Astro.url.pathname.replace(/\/?$/, "/");
 ---
 
 <header>
-    <nav>
-        <Menu />
-        <Navigation />
+    <a class="logo" href="/" aria-label="Helena Van Hove, home">
+        Helena<br />Van Hove
+    </a>
+    <nav aria-label="Main">
+        {
+            links.map(({ href, label }) => (
+                <a href={href} aria-current={path === href ? "page" : undefined}>
+                    {label}
+                </a>
+            ))
+        }
     </nav>
 </header>
+
+<style>
+    header {
+        position: absolute;
+        inset: 0 0 auto;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 1rem var(--gutter);
+    }
+
+    .logo {
+        font: 400 clamp(1.4rem, 1.1rem + 1.4vw, 2.1rem) / 0.8 var(--font-signature);
+        white-space: nowrap;
+        text-decoration: none;
+        rotate: -6deg;
+        transition: rotate 0.4s var(--bounce);
+    }
+
+    .logo:hover {
+        rotate: 3deg;
+    }
+
+    nav {
+        display: flex;
+        gap: clamp(0.6rem, 3vw, 2.5rem);
+    }
+
+    nav a {
+        display: grid;
+        align-items: center;
+        min-height: 2.75rem;
+        font-size: clamp(0.8125rem, 0.75rem + 0.4vw, 1.0625rem);
+        font-weight: 600;
+        white-space: nowrap;
+        text-decoration: none;
+        background: linear-gradient(currentColor 0 0) 0 78% / 0 2px no-repeat;
+        transition: background-size 0.35s var(--smooth);
+    }
+
+    nav a:hover,
+    nav a[aria-current] {
+        background-size: 100% 2px;
+    }
+</style>

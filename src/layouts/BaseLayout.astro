@@ -1,0 +1,33 @@
+---
+import "../styles/global.css";
+import { Font } from "astro:assets";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+const {
+    pageTitle,
+    description = "Portfolio of Helena Van Hove. I merge UX, design and code to create interactive and animated digital experiences.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content={description} />
+        <meta name="generator" content={Astro.generator} />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <title>{pageTitle}</title>
+        <Font cssVariable="--font-display" preload />
+        <Font cssVariable="--font-body" />
+        <Font cssVariable="--font-signature" />
+    </head>
+    <body>
+        <Header />
+        <main>
+            <slot />
+        </main>
+        <Footer />
+    </body>
+</html>

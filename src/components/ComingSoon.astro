@@ -1,0 +1,30 @@
+---
+const { title, text } = Astro.props;
+---
+
+<section>
+    <h1>{title}</h1>
+    <p>{text}</p>
+    <a class="button" href="/projects/">View projects</a>
+</section>
+
+<style>
+    section {
+        display: grid;
+        align-content: end;
+        justify-items: start;
+        gap: 1.5rem;
+        min-height: 92svh;
+        padding: 8rem var(--gutter) 4rem;
+        background: var(--pink);
+    }
+
+    h1 {
+        font-size: clamp(2rem, 10.6vw, 11rem);
+    }
+
+    p {
+        max-width: 40ch;
+        font-size: clamp(1.0625rem, 1.5vw, 1.35rem);
+    }
+</style>

@@ -1,0 +1,100 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Stamp from "../components/Stamp.astro";
+import Contact from "../components/Contact.astro";
+import { projects } from "../data/projects.js";
+---
+
+<BaseLayout pageTitle="Projects | Helena Van Hove">
+    <h1 class="sr-only">Projects</h1>
+    {
+        projects.map((project) => (
+            <section id={project.slug} style={`--color:${project.color}`}>
+                <div class="text">
+                    <h2>{project.title}</h2>
+                    <p class="kind">{project.kind}</p>
+                    <p>{project.text}</p>
+                </div>
+                <div class="picture">
+                    <Stamp src={project.image} alt={project.alt} />
+                </div>
+            </section>
+        ))
+    }
+    <Contact />
+</BaseLayout>
+
+<style>
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+        align-items: center;
+        gap: clamp(2rem, 5vw, 5rem);
+        min-height: 88svh;
+        padding: 7rem var(--gutter) 5rem;
+        background: var(--color);
+    }
+
+    section:nth-of-type(even) .picture {
+        order: -1;
+        rotate: 3deg;
+    }
+
+    section:nth-of-type(even) {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+
+    .text {
+        display: grid;
+        gap: 1.25rem;
+    }
+
+    h2 {
+        font-size: clamp(2.5rem, 5.4vw, 5.5rem);
+    }
+
+    .text p {
+        max-width: 38ch;
+        font-size: clamp(1.0625rem, 1.5vw, 1.3rem);
+    }
+
+    .text .kind {
+        font-weight: 600;
+    }
+
+    .picture {
+        rotate: -3deg;
+        transition: rotate 0.6s var(--bounce);
+    }
+
+    section .picture:hover {
+        rotate: 0deg;
+    }
+
+    @media (max-width: 47.99rem) {
+        section,
+        section:nth-of-type(even) {
+            grid-template-columns: minmax(0, 1fr);
+            align-content: center;
+            min-height: 0;
+            padding-block: 6.5rem 3.5rem;
+        }
+
+        section + section,
+        section + section:nth-of-type(even) {
+            padding-top: 3.5rem;
+        }
+
+        section:nth-of-type(n) .picture {
+            order: -1;
+        }
+    }
+</style>

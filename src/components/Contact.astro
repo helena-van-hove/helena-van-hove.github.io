@@ -1,0 +1,175 @@
+---
+import Stamp from "./Stamp.astro";
+import Postmark from "./Postmark.astro";
+const email = "helena.van.hove@student.howest.be";
+---
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="postcard">
+        <div class="message">
+            <h2 id="contact-title">Let's work together!</h2>
+            <p>
+                Have a crazy idea in mind? Don't hesitate to reach out! The
+                crazier, the better the postcard.
+            </p>
+            <a class="button" href={`mailto:${email}`}>Get in touch</a>
+        </div>
+
+        <div class="address">
+            <div class="postage">
+                <Stamp src="/images/helena.svg" />
+                <div class="mark"><Postmark id="card-mark" /></div>
+            </div>
+            <p class="to">Helena Van Hove</p>
+            <button class="copy" type="button" data-email={email}>
+                <span class="email">{email}</span>
+                <span class="status" aria-live="polite">Click to copy</span>
+            </button>
+        </div>
+    </div>
+    <template><Postmark id="ink-mark" /></template>
+</section>
+
+<script>
+    import "../scripts/contact.js";
+</script>
+
+<style>
+    .contact {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 92svh;
+        padding: clamp(3.5rem, 9vw, 7rem) var(--gutter);
+        overflow: hidden;
+        background: var(--aubergine);
+        color: var(--pink);
+    }
+
+    .postcard {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1.35fr 1fr;
+        width: min(100%, 72rem);
+        background: var(--pink);
+        color: var(--plum);
+        rotate: -2deg;
+        box-shadow: 0 1.5rem 3rem rgb(30 0 20 / 0.4);
+        transition: rotate 0.7s var(--bounce);
+    }
+
+    .postcard:hover {
+        rotate: 0deg;
+    }
+
+    .message,
+    .address {
+        display: grid;
+        min-width: 0;
+        padding: clamp(1.5rem, 4vw, 3.5rem);
+    }
+
+    .message {
+        align-content: space-between;
+        justify-items: start;
+        gap: 1.75rem;
+    }
+
+    h2 {
+        font-size: clamp(2.5rem, 6.2vw, 5.5rem);
+    }
+
+    .message p {
+        max-width: 34ch;
+        font-size: clamp(1.0625rem, 1.5vw, 1.3rem);
+    }
+
+    .address {
+        align-content: space-between;
+        gap: 1rem;
+        background: linear-gradient(currentColor 0 0) 0 50% / 2px
+            calc(100% - 5rem) no-repeat;
+    }
+
+    .postage {
+        position: relative;
+        justify-self: end;
+        width: min(80%, 15rem);
+        margin-bottom: 2rem;
+        rotate: 4deg;
+    }
+
+    .postage .mark {
+        position: absolute;
+        left: -22%;
+        bottom: -28%;
+        width: 50%;
+    }
+
+    .to {
+        padding-bottom: 0.35rem;
+        border-bottom: 2px solid;
+        font: 400 clamp(1.9rem, 3vw, 2.6rem) / 1 var(--font-signature);
+    }
+
+    .copy {
+        display: grid;
+        gap: 0.4rem;
+        width: 100%;
+        min-height: 2.75rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .email {
+        padding-bottom: 0.4rem;
+        border-bottom: 2px solid;
+        font-size: clamp(0.875rem, 1.35vw, 1.0625rem);
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .status {
+        font-size: 0.875rem;
+    }
+
+    .contact :global(.ink) {
+        position: absolute;
+        width: 8.5rem;
+        translate: -50% -50%;
+        pointer-events: none;
+        animation: ink 0.35s var(--bounce);
+    }
+
+    @keyframes ink {
+        from {
+            opacity: 0;
+            transform: scale(1.8);
+        }
+    }
+
+    @media (max-width: 47.99rem) {
+        .contact {
+            min-height: 0;
+        }
+
+        .postcard {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .address {
+            background: linear-gradient(currentColor 0 0) 50% 0 /
+                calc(100% - 3rem) 2px no-repeat;
+        }
+
+        .postage {
+            width: 11rem;
+        }
+    }
+</style>

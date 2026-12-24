@@ -17,7 +17,11 @@ const email = "helena.van.hove@student.howest.be";
 
         <div class="address">
             <div class="postage">
-                <Stamp src="/images/helena.svg" />
+                <Stamp
+                    src="/images/helena-portrait.jpg"
+                    alt="Helena smiling in a sunny garden."
+                    ratio="1 / 1"
+                />
                 <div class="mark"><Postmark id="card-mark" /></div>
             </div>
             <p class="to">Helena Van Hove</p>
@@ -40,10 +44,17 @@ const email = "helena.van.hove@student.howest.be";
         display: grid;
         place-items: center;
         min-height: 92svh;
-        padding: clamp(3.5rem, 9vw, 7rem) var(--gutter);
+        padding: clamp(3.5rem, 9vw, 7rem) var(--gutter) max(var(--socials), 9vw);
         overflow: hidden;
-        background: var(--aubergine);
-        color: var(--pink);
+        /* Tone-on-tone stripes, like the hero */
+        --stripe: oklch(from var(--pink) calc(l - 0.045) calc(c + 0.02) h);
+        --stripe-width: clamp(2rem, 4vw, 4.5rem);
+        background: repeating-linear-gradient(
+            90deg,
+            var(--pink) 0 var(--stripe-width),
+            var(--stripe) 0 calc(var(--stripe-width) * 2)
+        );
+        color: var(--plum);
     }
 
     .postcard {
@@ -52,10 +63,10 @@ const email = "helena.van.hove@student.howest.be";
         display: grid;
         grid-template-columns: 1.35fr 1fr;
         width: min(100%, 72rem);
-        background: var(--pink);
+        background: #fffaf0;
         color: var(--plum);
         rotate: -2deg;
-        box-shadow: 0 1.5rem 3rem rgb(30 0 20 / 0.4);
+        box-shadow: 0 1.25rem 2.5rem rgb(30 0 20 / 0.28);
         transition: rotate 0.7s var(--bounce);
     }
 
@@ -82,7 +93,7 @@ const email = "helena.van.hove@student.howest.be";
 
     .message p {
         max-width: 34ch;
-        font-size: clamp(1.0625rem, 1.5vw, 1.3rem);
+        font-size: clamp(1rem, 1.25vw, 1.125rem);
     }
 
     .address {
@@ -95,15 +106,20 @@ const email = "helena.van.hove@student.howest.be";
     .postage {
         position: relative;
         justify-self: end;
-        width: min(80%, 15rem);
+        width: min(80%, 14rem);
         margin-bottom: 2rem;
         rotate: 4deg;
     }
 
+    /* Always black and white, like the photo in the hero */
+    .postage :global(.content img) {
+        filter: grayscale(1);
+    }
+
     .postage .mark {
         position: absolute;
-        left: -22%;
-        bottom: -28%;
+        left: -34%;
+        bottom: -10%;
         width: 50%;
     }
 
@@ -166,6 +182,10 @@ const email = "helena.van.hove@student.howest.be";
         .address {
             background: linear-gradient(currentColor 0 0) 50% 0 /
                 calc(100% - 3rem) 2px no-repeat;
+        }
+
+        .message p {
+            max-width: none;
         }
 
         .postage {

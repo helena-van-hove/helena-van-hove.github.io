@@ -5,8 +5,12 @@
     --pink: #f7b4fa;
     --orange: #fd6500;
     --cream: #fef1cc;
+    /* The white paper of the stamps */
+    --paper-white: #fffaf0;
 
     --gutter: clamp(1rem, 4vw, 4rem);
+    /* Free space at the end of a page for the logos on the footer */
+    --socials: 5.5rem;
     --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
     --smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -68,6 +72,41 @@ svg {
     outline-offset: 4px;
 }
 
+/* How far the ink has spread, registered so that it can be animated */
+@property --ink {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: -1%;
+}
+
+/* On hover a drop of orange ink spreads over the button from below */
+.button,
+.ink {
+    background-image: radial-gradient(
+        circle at 50% 100%,
+        var(--orange) var(--ink),
+        #0000 calc(var(--ink) + 0.5%)
+    );
+    transition:
+        --ink 0.5s var(--smooth),
+        color 0.25s,
+        rotate 0.4s var(--bounce),
+        transform 0.4s var(--bounce);
+}
+
+:is(.button, .ink:not([aria-pressed="true"])):focus-visible {
+    --ink: 101%;
+    color: var(--plum);
+}
+
+/* Not on touch screens: there the hover would stay after a tap */
+@media (hover: hover) {
+    :is(.button, .ink:not([aria-pressed="true"])):hover {
+        --ink: 101%;
+        color: var(--plum);
+    }
+}
+
 .button {
     display: inline-flex;
     align-items: center;
@@ -75,11 +114,10 @@ svg {
     min-height: 3.25rem;
     padding: 0.6em 1.5em;
     border-radius: 99px;
-    background: var(--plum);
+    background-color: var(--plum);
     color: var(--cream);
     font-weight: 600;
     text-decoration: none;
-    transition: transform 0.4s var(--bounce);
 }
 
 .button::after {
@@ -107,10 +145,36 @@ a.photo:focus-visible img,
     filter: none;
 }
 
+/* A section with the edge of a stamp above and below. It overlaps its
+   neighbours, so their background shows through the holes. */
+.perforated {
+    /* Size of the holes and the distance between them */
+    --hole: clamp(0.6rem, 1.1vw, 1.1rem);
+    --step: calc(var(--hole) * 3.2);
+    position: relative;
+    z-index: 1;
+    margin-block: calc(var(--hole) * -1);
+    background: var(--paper-white);
+    --perforated-mask:
+        radial-gradient(circle var(--hole) at 50% 0, #0000 96%, #000) 0 0 /
+            var(--step) 51% round no-repeat,
+        radial-gradient(circle var(--hole) at 50% 100%, #0000 96%, #000) 0 100% /
+            var(--step) 51% round no-repeat;
+    mask: var(--perforated-mask);
+}
+
+/* Only below, for the first section of a page */
+.perforated.only-below {
+    margin-top: 0;
+    border-bottom: calc(var(--hole) * 2) solid var(--paper-white);
+    mask: radial-gradient(circle var(--hole) at 50% 100%, #0000 96%, #000) 0 100% /
+        var(--step) 100% round no-repeat;
+}
+
 /* Simple text pages (blog) */
 .prose {
     max-width: 70ch;
-    padding: 9rem var(--gutter) 4rem;
+    padding: 9rem var(--gutter) var(--socials);
 }
 
 .prose > * + * {

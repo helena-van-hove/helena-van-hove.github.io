@@ -1,11 +1,593 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ComingSoon from "../components/ComingSoon.astro";
+import Stamp from "../components/Stamp.astro";
+
+// The tabs on the side of the folder, each with its own colour
+const tabs = [
+    { id: "about-me", name: "About me", color: "var(--cream)" },
+    { id: "skills", name: "Skills", color: "var(--pink)" },
+    { id: "studies", name: "Studies", color: "var(--sky)" },
+];
+
+// Name of the tool and its logo, a png or svg in public/images/skills
+const skills = [
+    {
+        title: "Visual design, UX/UI design",
+        tools: [
+            ["Figma", "figma.png"],
+            ["Illustrator", "illustrator.png"],
+            ["Photoshop", "photoshop.png"],
+            ["After Effects", "after-effects.png"],
+            ["Blender", "blender.png"],
+            ["Procreate", "procreate.png"],
+        ],
+    },
+    {
+        title: "Frameworks",
+        tools: [
+            ["Astro", "astro.png"],
+            ["React", "react.png"],
+        ],
+    },
+    {
+        title: "Creative coding, Development",
+        tools: [
+            ["HTML", "html.png"],
+            ["CSS", "css.png"],
+            ["JavaScript", "javascript.png"],
+            ["PHP", "php.png"],
+            ["GitHub", "github.png"],
+            ["GSAP", "gsap.png"],
+            ["Vite", "vite.svg"],
+        ],
+    },
+];
+
+// `done` gives a period a filled dot and a solid line
+const studies = [
+    {
+        period: "2018 - 2022",
+        course: "ASO - Modern science",
+        done: true,
+        text: [
+            "I started high school, I was uncertain of what I wanted to be so I picked a general course although people thought I would not make it, I eventually managed!",
+            "At this point, I already did creative stuff at work because I couldn’t sit still!",
+        ],
+    },
+    {
+        period: "2023 - 2024",
+        course: "ASO - Modern languages and Economics",
+        done: true,
+        text: [
+            "After 4 years, It was time to specify again in 3º. Economics was my favourite course at that moment. I chose to combine it with languages.",
+        ],
+    },
+    {
+        period: "2024 - 2027 till december",
+        course: "Digital Design and Development",
+        text: [
+            "You could say that I made a ginormous turn of events to choose a design course. Why, you ask? As I mentioned before, outside school, I was already busy with painting, creating small and original stuff and having an interest in (game)design. In my final years of high school, I was panicking of what I wanted to do until my mom mentioned to do something with visual design again. And then my research for design schools began. I eventually saw a brochure of design and decided to take a look at the campus and I was completely drawn to the school and their course!",
+        ],
+    },
+    {
+        period: "Future visions?",
+        course: "Future vision",
+        text: [
+            "I perhaps could be interested in studying further... But nothing is official yet!",
+        ],
+    },
+];
 ---
 
 <BaseLayout pageTitle="About me | Helena Van Hove">
-    <ComingSoon
-        title="About me"
-        text="Still in the post. In the meantime, my work speaks for me, and it has better grammar."
-    />
+    <div class="desk">
+        <h1>About Helena Van Hove</h1>
+
+        <div class="folder" style={`--folder:${tabs[0].color}`}>
+            <svg class="flap" viewBox="0 0 370 24" aria-hidden="true">
+                <path
+                    d="M0 24C16 24 22 18 34 11C46 4 50 0 64 0H306C320 0 324 4 336 11C348 18 354 24 370 24Z"
+                ></path>
+            </svg>
+
+            <div class="tabs" role="tablist" aria-label="About Helena">
+                {
+                    tabs.map(({ id, name, color }, i) => (
+                        <button
+                            type="button"
+                            role="tab"
+                            id={`${id}-tab`}
+                            aria-controls={id}
+                            aria-selected={i === 0 ? "true" : "false"}
+                            tabindex={i === 0 ? 0 : -1}
+                            style={`--color:${color}`}
+                        >
+                            <span>{name}</span>
+                        </button>
+                    ))
+                }
+            </div>
+
+            <section
+                class="about"
+                role="tabpanel"
+                id="about-me"
+                aria-labelledby="about-me-tab"
+                tabindex="0"
+            >
+                <div class="picture">
+                    <Stamp
+                        src="/images/helena-portrait.jpg"
+                        alt="Helena smiling in a sunny garden."
+                        ratio="1 / 1"
+                        eager
+                    />
+                    <img class="pin" src="/images/pin.png" alt="" width="91" height="115" />
+                </div>
+                <div>
+                    <h2>About me</h2>
+                    <p>
+                        Hi! I’m Helena, your digital creator! I am a student who is currently
+                        studying “Digital Design and development” at Howest, Kortrijk. I am from
+                        Temse, East-Flanders, but now I rented a dorm room to make the trip to
+                        school a bit faster :)
+                    </p>
+                    <p>
+                        Outside school, you will probably see me playing tennis, creating art,
+                        watching a movie or series or playing with my 2 most adorable rabbits.
+                    </p>
+                </div>
+            </section>
+
+            <section
+                role="tabpanel"
+                id="skills"
+                aria-labelledby="skills-tab"
+                tabindex="0"
+                hidden
+            >
+                <h2>My skillset</h2>
+                <div class="groups">
+                    {
+                        skills.map(({ title, tools }) => (
+                            <div>
+                                <h3>{title}</h3>
+                                <ul class="tools">
+                                    {tools.map(([name, file]) => (
+                                        <li>
+                                            <span class="tile">
+                                                <img src={`/images/skills/${file}`} alt="" />
+                                            </span>
+                                            {name}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))
+                    }
+                </div>
+            </section>
+
+            <section
+                role="tabpanel"
+                id="studies"
+                aria-labelledby="studies-tab"
+                tabindex="0"
+                hidden
+            >
+                <h2>Studies</h2>
+                <ol>
+                    {
+                        studies.map(({ period, course, text, done }) => (
+                            <li class:list={{ done }}>
+                                <div>
+                                    <h3>{period}</h3>
+                                    <p class="course">{course}</p>
+                                </div>
+                                <div>
+                                    {text.map((paragraph) => (
+                                        <p>{paragraph}</p>
+                                    ))}
+                                </div>
+                            </li>
+                        ))
+                    }
+                </ol>
+            </section>
+        </div>
+    </div>
 </BaseLayout>
+
+<script>
+    import "../scripts/tabs.js";
+</script>
+
+<style>
+    /* The menu lies on the dark background here */
+    :global(body:has(.desk) > header) {
+        color: var(--cream);
+    }
+
+    :global(body:has(.desk)) {
+        /* Dark purple would disappear here, so light purple logos */
+        --logo: var(--pink);
+        background: var(--aubergine);
+    }
+
+    .desk {
+        --tab: clamp(3rem, 4vw, 4rem);
+        display: grid;
+        min-height: calc(100svh - 4rem);
+        padding: 8.5rem var(--gutter) var(--socials);
+        background: var(--aubergine);
+    }
+
+    /* Only for screen readers: every tab shows its own title */
+    h1 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .folder {
+        position: relative;
+        display: grid;
+        width: 100%;
+        max-width: 100rem;
+        min-height: 36rem;
+        margin-inline: auto;
+        padding-right: var(--tab);
+    }
+
+    .flap {
+        position: absolute;
+        bottom: calc(100% - 1px);
+        left: 7%;
+        width: clamp(12rem, 22vw, 22rem);
+        fill: var(--folder);
+        transition: fill 0.35s var(--smooth);
+    }
+
+    section {
+        padding: 4rem clamp(2rem, 6vw, 7rem);
+        border-radius: 2.25rem;
+        background: var(--folder);
+        transition: background-color 0.35s var(--smooth);
+    }
+
+    .about {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        align-items: center;
+        gap: clamp(2rem, 5vw, 6rem);
+    }
+
+    section[hidden] {
+        display: none;
+    }
+
+    section:focus-visible {
+        outline-color: var(--cream);
+    }
+
+    .tabs {
+        position: absolute;
+        top: 3rem;
+        right: 0;
+        display: grid;
+        gap: 1.5rem;
+        width: var(--tab);
+    }
+
+    button {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: clamp(8rem, 11vw, 11rem);
+        padding: 0;
+        border: 0;
+        border-radius: 0 1.5rem 1.5rem 0;
+        background: var(--color);
+        color: var(--plum);
+        font: 500 clamp(1rem, 1.3vw, 1.25rem) / 1 var(--font-body);
+        cursor: pointer;
+        transform-origin: 0 50%;
+        transition: scale 0.4s var(--bounce);
+    }
+
+    /* A line of the background keeps the other tabs apart from the folder */
+    button[aria-selected="false"] {
+        box-shadow: inset 2px 0 var(--aubergine);
+    }
+
+    button[aria-selected="false"]:hover {
+        scale: 1.12 1;
+    }
+
+    /* Overlaps the folder a little, so no seam shows between them */
+    button[aria-selected="true"] {
+        box-shadow: -2px 0 var(--color);
+        font-weight: 600;
+    }
+
+    button:focus-visible {
+        outline-color: var(--cream);
+    }
+
+    button span {
+        writing-mode: vertical-rl;
+    }
+
+    .picture {
+        position: relative;
+        justify-self: center;
+        width: clamp(15rem, 29vw, 27rem);
+        rotate: 4deg;
+    }
+
+    /* Not a link, so always black and white */
+    .picture :global(.content img) {
+        filter: grayscale(1);
+    }
+
+    /* Placed by the tip of the needle */
+    .pin {
+        position: absolute;
+        top: 12%;
+        left: 17%;
+        width: clamp(3.5rem, 5vw, 4.5rem);
+        height: auto;
+        translate: -25% -86%;
+        filter: drop-shadow(5px 6px 3px rgb(30 0 20 / 0.45));
+    }
+
+    h2 {
+        margin-bottom: 1.5rem;
+        font-size: clamp(2rem, 4vw, 4rem);
+    }
+
+    section p {
+        max-width: 48ch;
+        font-size: clamp(1rem, 1.25vw, 1.1875rem);
+        line-height: 1.55;
+    }
+
+    .about p + p {
+        margin-top: 1.5rem;
+    }
+
+    h3 {
+        font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+        line-height: 1.2;
+    }
+
+    ul,
+    ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    #skills h2 {
+        margin-bottom: 2.25rem;
+    }
+
+    .groups {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2.75rem clamp(2rem, 5vw, 5rem);
+    }
+
+    .tools {
+        --tile: clamp(4.75rem, 6.8vw, 6.75rem);
+        display: grid;
+        grid-template-columns: repeat(auto-fill, var(--tile));
+        gap: 1.25rem 0.75rem;
+        margin-top: 1.1rem;
+    }
+
+    /* As many columns as there are tools, so the group is as wide as its row */
+    @media (min-width: 56rem) {
+        .tools {
+            grid-template-columns: none;
+            grid-auto-columns: var(--tile);
+            grid-auto-flow: column;
+        }
+    }
+
+    .tools li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-content: start;
+        justify-items: center;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    /* The same box for every logo, so the names below line up */
+    .tile {
+        display: grid;
+        place-content: center;
+        width: var(--tile);
+        height: calc(var(--tile) * 0.7);
+        transition: rotate 0.4s var(--bounce);
+    }
+
+    .tools li:hover .tile {
+        rotate: -5deg;
+    }
+
+    .tile img {
+        width: calc(var(--tile) * 0.9);
+        height: calc(var(--tile) * 0.62);
+        object-fit: contain;
+    }
+
+    #studies h2 {
+        margin-bottom: 2.25rem;
+    }
+
+    /* A line leads from one period to the next: dashed, or solid when done */
+    #studies li {
+        --dot: 1.25rem;
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        gap: 0.75rem clamp(2rem, 4vw, 4rem);
+        padding-left: calc(var(--dot) + 1.5rem);
+    }
+
+    #studies li:not(:last-child) {
+        padding-bottom: 3rem;
+    }
+
+    #studies li::before {
+        content: "";
+        position: absolute;
+        top: 0.15rem;
+        left: 0;
+        width: var(--dot);
+        height: var(--dot);
+        border: 3px solid;
+        border-radius: 50%;
+    }
+
+    #studies li:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: calc(var(--dot) + 0.65rem);
+        bottom: 0.35rem;
+        left: calc(var(--dot) / 2 - 1.5px);
+        width: 3px;
+        background: linear-gradient(currentColor 12px, #0000 0) 0 0 / 100% 20px round;
+    }
+
+    #studies .done::before {
+        background: currentColor;
+    }
+
+    #studies .done:not(:last-child)::after {
+        top: 0.15rem;
+        bottom: -0.15rem;
+        background: currentColor;
+    }
+
+    #studies p {
+        max-width: 60ch;
+    }
+
+    #studies .course {
+        width: fit-content;
+        margin-top: 0.75rem;
+        padding: 0.35rem 0.9rem;
+        border: 2px solid;
+        border-radius: 1.25rem;
+        background: #fffaf0;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.3;
+        text-wrap: balance;
+    }
+
+    /* Phones and small tablets: the tabs lie on top of the folder */
+    @media (max-width: 55.99rem) {
+        .desk {
+            min-height: 0;
+            padding: 6.5rem var(--gutter) var(--socials);
+        }
+
+        .flap {
+            display: none;
+        }
+
+        .folder {
+            grid-template-rows: auto 1fr;
+            min-height: 0;
+            padding: 0;
+        }
+
+        .tabs {
+            position: static;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.4rem;
+            width: auto;
+            padding-inline: 1.25rem;
+        }
+
+        button {
+            height: 3rem;
+            border-radius: 1rem 1rem 0 0;
+            font-size: 1rem;
+            transform-origin: 50% 100%;
+        }
+
+        button[aria-selected="false"] {
+            box-shadow: inset 0 -2px var(--aubergine);
+        }
+
+        button[aria-selected="true"] {
+            box-shadow: 0 2px var(--color);
+        }
+
+        button[aria-selected="false"]:hover {
+            scale: 1 1.08;
+        }
+
+        button span {
+            writing-mode: horizontal-tb;
+        }
+
+        section {
+            padding: 3rem 1.5rem;
+            border-radius: 1.5rem;
+        }
+
+        .about {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 2.5rem;
+            padding-top: 4rem;
+        }
+
+        .groups {
+            display: grid;
+        }
+
+        .tools {
+            --tile: 4.9rem;
+            justify-content: space-between;
+            grid-template-columns: repeat(3, var(--tile));
+        }
+
+        #studies li {
+            grid-template-columns: minmax(0, 1fr);
+            padding-left: calc(var(--dot) + 1rem);
+        }
+
+        #studies p {
+            max-width: none;
+        }
+
+        .picture {
+            width: min(64vw, 20rem);
+        }
+
+        section p {
+            max-width: none;
+            font-size: 1.0625rem;
+        }
+    }
+
+    /* Small tablets have room for a whole row of tools */
+    @media (min-width: 40rem) and (max-width: 55.99rem) {
+        .tools {
+            justify-content: start;
+            grid-template-columns: repeat(auto-fill, var(--tile));
+        }
+    }
+</style>

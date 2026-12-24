@@ -5,7 +5,7 @@ import { projects } from "../data/projects.js";
 
 // The three stamps around the photo, by project title. A title without a post
 // in src/pages/projects shows an empty stamp until that post exists.
-const picks = ["Boektopia", "The duck store", "A healing journey"].map((title) => ({
+const picks = ["Wie zoekt die vindt", "The duck store", "A healing journey"].map((title) => ({
     title,
     ...projects.find((project) => project.title === title),
 }));
@@ -13,11 +13,16 @@ const picks = ["Boektopia", "The duck store", "A healing journey"].map((title) =
 
 <section class="hero" aria-label="Introduction">
     <h1 aria-label="My portfolio">
-        <svg viewBox="14 8 512 106" aria-hidden="true">
+        <svg viewBox="7 8 526 106" aria-hidden="true">
             <text x="270" y="106" text-anchor="middle">Portfolio</text>
             <text class="my" x="103" y="36">My</text>
         </svg>
     </h1>
+
+    <p class="intro">
+        I merge UX, design and code to create interactive and animated digital
+        experiences.
+    </p>
 
     <ul class="stamps" aria-label="Selected work">
         {
@@ -48,15 +53,12 @@ const picks = ["Boektopia", "The duck store", "A healing journey"].map((title) =
         alt="Helena, with long blond hair, a striped shirt and a necklace full of charms"
         width="1082"
         height="1661"
+        loading="lazy"
         draggable="false"
     />
 
     <div class="mark"><Postmark id="hero-mark" /></div>
 
-    <p class="intro">
-        I merge UX, design and code to create interactive and animated digital
-        experiences.
-    </p>
     <p class="hint">Go on, drag the stamps. I'll tidy up later.</p>
 </section>
 
@@ -84,6 +86,8 @@ const picks = ["Boektopia", "The duck store", "A healing journey"].map((title) =
         height: min(100svh, 5rem + 57 * var(--u));
         min-height: 32rem;
         overflow: hidden;
+        /* keeps the photo and stamps below the edge of the next section */
+        isolation: isolate;
         background: repeating-linear-gradient(
             90deg,
             var(--base) 0 calc(var(--u) * 4),
@@ -192,8 +196,8 @@ const picks = ["Boektopia", "The duck store", "A healing journey"].map((title) =
         z-index: 3;
         bottom: calc(var(--u) * 8);
         left: calc(50% - var(--u) * 41);
-        width: calc(var(--u) * 27);
-        font-size: clamp(0.9375rem, calc(var(--u) * 1.4), 1.375rem);
+        width: calc(var(--u) * 29);
+        font-size: clamp(1.0625rem, calc(var(--u) * 1.6), 1.625rem);
         font-weight: 500;
         line-height: 1.4;
         animation: slap 0.6s var(--bounce) 0.9s backwards;
@@ -205,8 +209,6 @@ const picks = ["Boektopia", "The duck store", "A healing journey"].map((title) =
         right: calc(50% - var(--u) * 45);
         bottom: calc(var(--u) * 2.5);
         width: calc(var(--u) * 10);
-        border-radius: 50%;
-        background: #fffaf0;
         rotate: 12deg;
         pointer-events: none;
         animation: slap 0.6s var(--bounce) 0.8s backwards;
@@ -257,8 +259,8 @@ const picks = ["Boektopia", "The duck store", "A healing journey"].map((title) =
         }
     }
 
-    /* Phones and upright tablets: two stamps on top, the photo below them */
-    @media (max-width: 47.99rem), (max-aspect-ratio: 1 / 1) {
+    /* Upright tablets: two stamps on top, the photo below them */
+    @media (min-width: 48rem) and (max-aspect-ratio: 1 / 1) {
         .hero {
             --u: 1vw;
             --top: 5.25rem;
@@ -299,7 +301,7 @@ const picks = ["Boektopia", "The duck store", "A healing journey"].map((title) =
             left: 4vw;
             width: 45vw;
             translate: 0 -50%;
-            font-size: clamp(0.9375rem, 2.6vw, 1.5rem);
+            font-size: clamp(1.25rem, 2.9vw, 1.625rem);
         }
 
         .hint {
@@ -307,10 +309,54 @@ const picks = ["Boektopia", "The duck store", "A healing journey"].map((title) =
         }
 
         .mark {
-            right: 3vw;
-            top: calc(var(--top) + 128vw);
+            /* beside the photo, not on it */
+            right: auto;
+            left: 5vw;
+            top: calc(var(--top) + 61vw);
             bottom: auto;
             width: 18vw;
+        }
+    }
+
+    /* Phones: title, text and stamps below each other, without the photo.
+       The text takes the full width, the stamps a bit less. */
+    @media (max-width: 47.99rem) {
+        .hero {
+            height: auto;
+            min-height: 0;
+            padding: 5.75rem var(--gutter) 3rem;
+            background-size: 16vw 100%;
+            background-image: linear-gradient(90deg, var(--base) 50%, var(--stripe) 0);
+        }
+
+        h1,
+        .intro,
+        .stamps,
+        li:nth-child(n) {
+            position: static;
+            width: 100%;
+            translate: none;
+        }
+
+        .intro {
+            margin-block: 1.5rem 2rem;
+            font-size: 1.375rem;
+        }
+
+        .stamps {
+            display: grid;
+            grid-template-columns: 80%;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        li:nth-child(n) {
+            --tilt: 0deg;
+        }
+
+        .me,
+        .mark {
+            display: none;
         }
     }
 

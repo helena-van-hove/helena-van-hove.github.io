@@ -8,7 +8,7 @@ const filters = ["All", "Visual Design", "Motion/3D", "UX/UI", "Code"];
 ---
 
 <BaseLayout pageTitle="Projects | Helena Van Hove">
-    <section class="work">
+    <section class="work perforated only-below">
         <h1>Projects</h1>
 
         <div class="filters" role="group" aria-label="Filter projects by label">
@@ -16,6 +16,7 @@ const filters = ["All", "Visual Design", "Motion/3D", "UX/UI", "Code"];
                 filters.map((name, i) => (
                     <button
                         type="button"
+                        class="ink"
                         data-filter={name}
                         aria-pressed={i === 0 ? "true" : "false"}
                     >
@@ -84,11 +85,10 @@ const filters = ["All", "Visual Design", "Motion/3D", "UX/UI", "Code"];
         padding: 0.4rem 0.9rem;
         border: 0;
         border-radius: 99px;
-        background: none;
-        color: inherit;
+        background-color: #0000;
+        color: var(--plum);
         font: 400 clamp(1rem, 1.6vw, 1.375rem) / 1.1 var(--font-display);
         cursor: pointer;
-        transition: rotate 0.4s var(--bounce);
     }
 
     button:hover {
@@ -96,7 +96,7 @@ const filters = ["All", "Visual Design", "Motion/3D", "UX/UI", "Code"];
     }
 
     button[aria-pressed="true"] {
-        background: var(--plum);
+        background-color: var(--plum);
         color: var(--cream);
     }
 
@@ -174,7 +174,7 @@ const filters = ["All", "Visual Design", "Motion/3D", "UX/UI", "Code"];
         }
 
         .cards {
-            grid-template-columns: minmax(0, 22rem);
+            grid-template-columns: 80%;
             justify-content: center;
             gap: 1.5rem;
         }

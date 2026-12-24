@@ -1,0 +1,236 @@
+---
+// Two short sections on the home page, side by side with a dashed line between them.
+// The whole part is a sheet of stamps: its perforated edges lie over the hero
+// above and the postcard section below.
+---
+
+<div class="split perforated">
+    <section class="who" aria-labelledby="who-title">
+        <h2 id="who-title">Who am I</h2>
+        <p>
+            I’m Helena Van Hove, I combine 3 important aspects to create digital
+            experiences. Outside work, I am mostly busy with (digital) drawing,
+            sports and keeping this portfolio up to date!
+        </p>
+    </section>
+
+    <section class="next" aria-labelledby="next-title">
+        <h2 id="next-title">Next steps</h2>
+        <ol>
+            <li>
+                <h3>Just finished</h3>
+                <p>
+                    I just wrapped up my bachelor’s project,{" "}
+                    <a href="/projects/wie-zoekt-die%20vindt/">Wie zoekt die vindt</a>.
+                </p>
+            </li>
+            <li>
+                <h3>Now</h3>
+                <p>I am researching the topic for my Passion Project.</p>
+            </li>
+        </ol>
+    </section>
+
+    <div class="pinned">
+        <img
+            src="/images/passion-project.jpg"
+            alt="Copy of an ancient Egyptian tomb painting: men carrying golden vases and a string of beads."
+            width="900"
+            height="880"
+            loading="lazy"
+        />
+        <img class="pin" src="/images/pin.png" alt="" width="91" height="115" />
+    </div>
+</div>
+
+<style>
+    .split {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        /* The white paper edge of a stamp */
+        padding-block: calc(var(--hole) * 2);
+    }
+
+    section {
+        container-type: inline-size;
+        min-height: 35rem;
+        padding: 6.5rem max(var(--gutter), 3rem) 5.5rem;
+    }
+
+    .who {
+        position: relative;
+        padding-left: var(--gutter);
+    }
+
+    .next {
+        padding-right: var(--gutter);
+    }
+
+    /* The dashed line in the middle */
+    .who::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: 4px;
+        background: linear-gradient(var(--plum) 14px, #0000 0) 0 0 / 100% 26px;
+    }
+
+    .who {
+        background: var(--cream);
+    }
+
+    .next {
+        background: var(--pink);
+    }
+
+    h2 {
+        margin-bottom: 2rem;
+        font-size: clamp(2.25rem, 10cqi, 4.5rem);
+    }
+
+    p {
+        max-width: 38ch;
+        font-size: clamp(1rem, 2.9cqi, 1.125rem);
+        line-height: 1.5;
+    }
+
+    ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    /* A dashed line leads from one step to the next */
+    li {
+        --dot: 1.25rem;
+        position: relative;
+        padding-left: calc(var(--dot) + 1.5rem);
+    }
+
+    li::before {
+        content: "";
+        position: absolute;
+        top: 0.2rem;
+        left: 0;
+        width: var(--dot);
+        height: var(--dot);
+        border: 3px solid;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    /* The step that is still going on */
+    li:last-child::before {
+        background: none;
+    }
+
+    li:not(:last-child) {
+        padding-bottom: 3rem;
+    }
+
+    li:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: calc(var(--dot) + 0.7rem);
+        bottom: 0.3rem;
+        left: calc(var(--dot) / 2 - 1.5px);
+        width: 3px;
+        background: linear-gradient(currentColor 12px, #0000 0) 0 0 / 100% 20px round;
+    }
+
+    h3 {
+        margin-bottom: 0.6rem;
+        font-size: clamp(1.125rem, 3.2cqi, 1.25rem);
+        line-height: 1.3;
+    }
+
+    /* Leaves room for the picture on the right */
+    .next p {
+        max-width: 30ch;
+    }
+
+    /* Not a link, so always grey. It takes no space, so the section stays
+       short. */
+    .pinned {
+        position: absolute;
+        z-index: 2;
+        right: 2rem;
+        bottom: 5rem;
+        width: clamp(7.75rem, 14.5vw, 15.5rem);
+        rotate: -7deg;
+    }
+
+    .pinned img {
+        display: block;
+        width: 100%;
+        height: auto;
+        filter: grayscale(1) contrast(1.35);
+    }
+
+    /* Placed by the tip of the needle, which is where it goes into the paper */
+    .pinned .pin {
+        position: absolute;
+        top: 13%;
+        left: 43%;
+        width: 3.5rem;
+        translate: -25% -86%;
+        filter: drop-shadow(5px 6px 3px rgb(30 0 20 / 0.45));
+    }
+
+    a {
+        font-weight: 600;
+        text-underline-offset: 0.2em;
+    }
+
+    a:hover {
+        text-decoration-thickness: 3px;
+    }
+
+    /* Narrow columns: the picture hangs below the text */
+    @media (max-width: 80rem) {
+        .next {
+            padding-bottom: calc(14.5vw + 5rem);
+        }
+
+        .pinned {
+            bottom: 3.5rem;
+        }
+    }
+
+    /* Phones: too narrow for two columns, so below each other with the line
+       in between */
+    @media (max-width: 47.99rem) {
+        .split {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .who::after {
+            inset: auto 0 0;
+            width: auto;
+            height: 4px;
+            background: linear-gradient(90deg, var(--plum) 14px, #0000 0) 0 0 / 26px;
+        }
+
+        section {
+            min-height: 0;
+            padding: 4.5rem var(--gutter);
+        }
+
+        .next {
+            /* room for the part of the picture that is inside the section */
+            padding-bottom: calc(39vw + 5.75rem);
+        }
+
+        .pinned {
+            right: 1.5rem;
+            bottom: 3.5rem;
+            width: 39vw;
+        }
+
+        p,
+        .next p {
+            max-width: none;
+            font-size: 1.0625rem;
+        }
+    }
+</style>

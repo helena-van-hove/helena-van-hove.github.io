@@ -10,8 +10,8 @@ image:
     url: "/images/milesmeals.png"
     alt: "Miles & Meals homepage with the question Missing something in a dish? on an orange block, surrounded by food and travel photos."
 # TODO: placeholder date, replace with the real project date
-pubDate: 2026-12-23
-tags: ["web", "branding", "food"]
+pubDate: 2026-05-03
+tags: ["web", "branding"]
 ---
 Missing something in a dish? You reach for herbs, which complete food.
 

@@ -1,43 +1,74 @@
 ---
 // A postage stamp: perforated paper around a picture.
-const { src, alt = "", title, kind, eager = false } = Astro.props;
+const { src, alt = "", title, kind, eager = false, ratio = "16 / 10" } = Astro.props;
 ---
 
-<span class="stamp">
-    <span class="paper">
-        <img
-            src={src}
-            alt={alt}
-            width="1600"
-            height="1000"
-            draggable="false"
-            loading={eager ? "eager" : "lazy"}
-        />
+<div class="stamp" style={`--ratio:${ratio}`}>
+    <div class="sheet"></div>
+    <div class="content">
+        {
+            src ? (
+                <img
+                    src={src}
+                    alt={alt}
+                    width="1600"
+                    height="1000"
+                    draggable="false"
+                    loading={eager ? "eager" : "lazy"}
+                />
+            ) : (
+                <div class="empty">Still in the post</div>
+            )
+        }
         {
             title && (
                 <span class="caption">
                     <strong>{title}</strong>
-                    <span>{kind}</span>
+                    {kind && <span>{kind}</span>}
                 </span>
             )
         }
-    </span>
-</span>
+        <slot />
+    </div>
+</div>
 
 <style>
+    /* Registered as lengths, so Chrome sizes the holes by the stamp and not by
+       the window. */
+    @property --hole {
+        syntax: "<length>";
+        inherits: true;
+        initial-value: 4px;
+    }
+
+    @property --step {
+        syntax: "<length>";
+        inherits: true;
+        initial-value: 14px;
+    }
+
     .stamp {
-        display: block;
+        position: relative;
+        height: 100%;
         container-type: inline-size;
+    }
+
+    /* The perforated paper lies behind the content. Masking the content itself
+       makes Chrome drop the text while a stamp moves. */
+    .sheet {
+        position: absolute;
+        inset: 0;
         filter: drop-shadow(0 0.6rem 0.7rem rgb(82 3 69 / 0.28));
     }
 
-    .paper {
+    .sheet::before {
         --hole: 1.45cqi;
         --step: 5cqi;
-        display: block;
-        padding: 4.2cqi;
-        background: #fffaf0;
-        color: var(--plum);
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--paper, #fffaf0);
+        transition: background-color 0.4s var(--smooth);
         mask:
             radial-gradient(circle var(--hole) at 50% 0, #0000 96%, #000) 0 0 /
                 var(--step) 100% round,
@@ -50,19 +81,35 @@ const { src, alt = "", title, kind, eager = false } = Astro.props;
         mask-composite: intersect;
     }
 
+    .content {
+        position: relative;
+        padding: 4.2cqi;
+        color: var(--plum);
+    }
+
     img {
         width: 100%;
         height: auto;
-        aspect-ratio: 16 / 10;
+        aspect-ratio: var(--ratio);
         object-fit: cover;
         user-select: none;
     }
 
+    /* No picture yet */
+    .empty {
+        display: grid;
+        place-items: center;
+        aspect-ratio: var(--ratio);
+        border: 2px dashed;
+        font-size: max(0.8125rem, 5cqi);
+    }
+
     .caption {
         display: flex;
+        flex-wrap: wrap;
         align-items: baseline;
         justify-content: space-between;
-        gap: 1em;
+        gap: 0.2em 1em;
         padding-top: 3cqi;
         font-size: max(0.8125rem, 3.4cqi);
         line-height: 1.15;

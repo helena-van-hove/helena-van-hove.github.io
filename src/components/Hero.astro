@@ -2,36 +2,38 @@
 import Stamp from "./Stamp.astro";
 import Postmark from "./Postmark.astro";
 import { projects } from "../data/projects.js";
+
+// The three stamps around the photo, by project title. A title without a post
+// in src/pages/projects shows an empty stamp until that post exists.
+const picks = ["Boektopia", "The duck store", "A healing journey"].map((title) => ({
+    title,
+    ...projects.find((project) => project.title === title),
+}));
 ---
 
-<section class="hero" aria-label="Selected work">
-    <h1>
-        <span class="my">My</span>
-        <span class="word" aria-label="portfolio">
-            {[..."Portfolio"].map((letter, i) => (
-                <span aria-hidden="true" style={`--i:${i}`}>{letter}</span>
-            ))}
-        </span>
+<section class="hero" aria-label="Introduction">
+    <h1 aria-label="My portfolio">
+        <svg viewBox="14 8 512 106" aria-hidden="true">
+            <text x="270" y="106" text-anchor="middle">Portfolio</text>
+            <text class="my" x="103" y="36">My</text>
+        </svg>
     </h1>
-
-    <div class="intro">
-        <p>
-            I merge UX, design and code to create interactive and animated
-            digital experiences.
-        </p>
-        <a class="button" href="/projects/">View projects</a>
-    </div>
 
     <ul class="stamps" aria-label="Selected work">
         {
-            projects.map((project, i) => (
-                <li style={`--i:${i}`} data-color={project.color}>
-                    <a href={`/projects/#${project.slug}`} draggable="false">
+            picks.map((project, i) => (
+                <li style={`--i:${i}`} data-color="var(--pink)">
+                    <a
+                        class="photo"
+                        href={project.href ?? "/projects/"}
+                        draggable="false"
+                    >
                         <Stamp
                             src={project.image}
                             alt={project.alt}
                             title={project.title}
-                            kind={project.kind}
+                            kind={project.label}
+                            ratio="15 / 8"
                             eager
                         />
                     </a>
@@ -40,95 +42,139 @@ import { projects } from "../data/projects.js";
         }
     </ul>
 
+    <img
+        class="me"
+        src="/images/helena.png"
+        alt="Helena, with long blond hair, a striped shirt and a necklace full of charms"
+        width="1082"
+        height="1661"
+        draggable="false"
+    />
+
     <div class="mark"><Postmark id="hero-mark" /></div>
+
+    <p class="intro">
+        I merge UX, design and code to create interactive and animated digital
+        experiences.
+    </p>
     <p class="hint">Go on, drag the stamps. I'll tidy up later.</p>
 </section>
 
 <script>
     import "../scripts/stamps.js";
+    import "../scripts/color.js";
 </script>
 
 <style>
+    /* Registered as a colour, so the background can fade to another colour */
+    @property --base {
+        syntax: "<color>";
+        inherits: false;
+        initial-value: #b9d6fe;
+    }
+
     .hero {
         /* one unit that respects both the width and the height of the window */
         --u: min(1vw, 1.75svh);
+        --top: 4.75rem;
+        --base: var(--hero-color, var(--sky));
+        /* The stripes are a slightly darker version of the background */
+        --stripe: oklch(from var(--base) calc(l - 0.045) calc(c + 0.02) h);
         position: relative;
-        display: grid;
-        grid-template-rows: auto 1fr auto;
-        height: 100svh;
-        min-height: 34rem;
-        padding: 6.5rem var(--gutter) 0;
+        height: min(100svh, 5rem + 57 * var(--u));
+        min-height: 32rem;
         overflow: hidden;
-        background: var(--hero-color, var(--sky));
-        transition: background-color 0.6s var(--smooth);
+        background: repeating-linear-gradient(
+            90deg,
+            var(--base) 0 calc(var(--u) * 4),
+            var(--stripe) 0 calc(var(--u) * 8)
+        );
+        background-position-x: 50%;
+        transition: --base 0.6s var(--smooth);
     }
 
     h1 {
-        display: contents;
+        position: absolute;
+        top: var(--top);
+        left: 50%;
+        width: calc(var(--u) * 90);
+        translate: -50%;
+        animation: slap 0.7s var(--bounce) backwards;
+    }
+
+    h1 svg {
+        width: 100%;
+        overflow: visible;
+    }
+
+    text {
+        fill: currentColor;
+        font: 400 100px var(--font-display);
     }
 
     .my {
-        font-size: calc(var(--u) * 9);
-        line-height: 0.9;
-        margin-left: -0.04em;
+        font-size: 30px;
+        transform: rotate(-7deg);
+        transform-origin: 120px 30px;
     }
 
-    .word {
-        grid-row: 3;
-        justify-self: center;
-        display: flex;
-        font-size: calc(var(--u) * 17.4);
-        line-height: 1;
-        margin-bottom: 0.05em;
-    }
-
-    .word span {
-        animation: rise 0.9s var(--smooth) calc(var(--i) * 45ms) backwards;
-    }
-
-    .intro {
-        grid-row: 2;
-        display: grid;
-        gap: 1.5rem;
-        justify-items: start;
-        width: min(27vw, 23rem);
-        margin-block: calc(var(--u) * 3.5) auto;
-        font-size: clamp(1rem, 1.35vw, 1.25rem);
+    /* The photo is small and stays black and white: the stamps come first */
+    .me {
+        position: absolute;
+        z-index: 1;
+        bottom: 0;
+        left: 50%;
+        width: auto;
+        max-width: none;
+        height: calc(var(--u) * 31);
+        translate: -50%;
+        filter: grayscale(1);
+        user-select: none;
+        animation: rise 0.9s var(--smooth) 0.15s backwards;
     }
 
     .stamps {
-        list-style: none;
+        position: absolute;
+        inset: 0;
+        z-index: 2;
         padding: 0;
+        list-style: none;
+        pointer-events: none;
     }
 
     li {
         position: absolute;
-        width: calc(var(--u) * var(--size));
+        top: calc(var(--top) + var(--u) * var(--down));
+        left: calc(50% + var(--u) * var(--from-middle));
+        width: calc(var(--u) * 23);
+        pointer-events: auto;
         translate: var(--x, 0px) var(--y, 0px);
         rotate: calc(var(--tilt) + var(--swing, 0deg));
         transition: rotate 0.5s var(--bounce);
-        animation: slap 0.7s var(--bounce) calc(0.35s + var(--i) * 0.16s) backwards;
+        animation: slap 0.7s var(--bounce) calc(0.35s + var(--i) * 0.1s) backwards;
     }
 
     li:nth-child(1) {
-        --size: 34;
-        --tilt: -5deg;
-        left: 34%;
-        top: 12%;
+        --from-middle: -42;
+        --down: 19.5;
+        --tilt: -6deg;
     }
 
     li:nth-child(2) {
-        --size: 29;
-        --tilt: 6deg;
-        right: 2.5%;
-        top: 19%;
+        --from-middle: 20;
+        --down: 19;
+        --tilt: 5deg;
     }
 
     li:nth-child(3) {
-        --size: 25;
-        --tilt: -2deg;
-        right: 32%;
-        top: 47%;
+        --from-middle: 10;
+        --tilt: -4deg;
+        top: auto;
+        bottom: calc(var(--u) * 2.5);
+    }
+
+    li:is(:hover, :focus-within) {
+        z-index: 1;
     }
 
     li a {
@@ -141,14 +187,29 @@ import { projects } from "../data/projects.js";
         scale: 1.05;
     }
 
+    .intro {
+        position: absolute;
+        z-index: 3;
+        bottom: calc(var(--u) * 8);
+        left: calc(50% - var(--u) * 41);
+        width: calc(var(--u) * 27);
+        font-size: clamp(0.9375rem, calc(var(--u) * 1.4), 1.375rem);
+        font-weight: 500;
+        line-height: 1.4;
+        animation: slap 0.6s var(--bounce) 0.9s backwards;
+    }
+
     .mark {
         position: absolute;
-        left: calc(34% - var(--u) * 6);
-        top: 13%;
-        width: calc(var(--u) * 13);
-        rotate: -12deg;
+        z-index: 3;
+        right: calc(50% - var(--u) * 45);
+        bottom: calc(var(--u) * 2.5);
+        width: calc(var(--u) * 10);
+        border-radius: 50%;
+        background: #fffaf0;
+        rotate: 12deg;
         pointer-events: none;
-        animation: slap 0.6s var(--bounce) 1s backwards;
+        animation: slap 0.6s var(--bounce) 0.8s backwards;
     }
 
     .hint {
@@ -158,8 +219,8 @@ import { projects } from "../data/projects.js";
     @media (pointer: fine) and (min-width: 48rem) {
         .hint {
             position: absolute;
-            right: var(--gutter);
-            top: 5rem;
+            bottom: calc(var(--u) * 2.5);
+            left: calc(50% - var(--u) * 41);
             display: block;
             font-size: 0.875rem;
         }
@@ -177,114 +238,93 @@ import { projects } from "../data/projects.js";
         }
     }
 
-    /* Upright tablets: bigger stamps to fill the taller screen */
-    @media (min-width: 48rem) and (max-aspect-ratio: 1 / 1) {
-        li:nth-child(1) {
-            --size: 56;
-            left: auto;
-            right: 4%;
-            top: 12%;
+    /* Low windows: smaller stamps, further apart, and no hint */
+    @media (max-height: 52rem) and (min-width: 48rem) {
+        .hint {
+            display: none;
+        }
+
+        li {
+            width: calc(var(--u) * 18.5);
         }
 
         li:nth-child(2) {
-            --size: 50;
-            left: 5%;
-            right: auto;
-            top: 44%;
+            --from-middle: 26;
         }
 
         li:nth-child(3) {
-            --size: 45;
-            right: 4%;
-            top: 58%;
-        }
-
-        .mark {
-            left: auto;
-            right: 14%;
-            top: 42%;
-            width: calc(var(--u) * 18);
+            --from-middle: 9;
         }
     }
 
-    /* Phones: the stamps become a swipeable strip */
-    @media (max-width: 47.99rem) {
+    /* Phones and upright tablets: two stamps on top, the photo below them */
+    @media (max-width: 47.99rem), (max-aspect-ratio: 1 / 1) {
         .hero {
             --u: 1vw;
-            height: auto;
-            min-height: 100svh;
-            grid-template-rows: auto;
-            align-content: start;
-            grid-template-columns: minmax(0, 1fr);
-            padding-top: 6rem;
+            --top: 5.25rem;
+            height: calc(var(--top) + 156vw);
+            min-height: 0;
+            background-size: 16vw 100%;
+            background-image: linear-gradient(90deg, var(--base) 50%, var(--stripe) 0);
         }
 
-        .my {
-            grid-row: 1;
-            font-size: 16.8vw;
+        .me {
+            left: 72%;
+            height: 78vw;
         }
 
-        .word {
-            grid-row: 2;
-            justify-self: start;
-            font-size: 16.8vw;
-        }
-
-        .stamps {
-            grid-row: 3;
-            display: flex;
-            gap: 5vw;
-            margin: 0 calc(var(--gutter) * -1);
-            padding: 2rem 11vw 2.25rem;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scrollbar-width: none;
-        }
-
-        li,
-        li:nth-child(n) {
-            --size: 78;
-            position: static;
-            translate: none;
-            flex: none;
-            scroll-snap-align: center;
+        li {
+            width: 43vw;
         }
 
         li:nth-child(1) {
-            --tilt: -3deg;
+            --from-middle: -47;
+            --down: 21;
         }
 
         li:nth-child(2) {
-            --tilt: 3deg;
+            --from-middle: 3;
+            --down: 24;
+        }
+
+        li:nth-child(3) {
+            --from-middle: -46;
+            top: calc(var(--top) + 108vw);
+            bottom: auto;
         }
 
         .intro {
-            grid-row: 4;
-            width: 100%;
-            margin: 0 0 2.5rem;
-            padding-right: 18vw;
-            font-size: 1.0625rem;
+            top: calc(var(--top) + 87vw);
+            bottom: auto;
+            left: 4vw;
+            width: 45vw;
+            translate: 0 -50%;
+            font-size: clamp(0.9375rem, 2.6vw, 1.5rem);
+        }
+
+        .hint {
+            display: none;
         }
 
         .mark {
-            left: auto;
-            right: 4vw;
-            top: auto;
-            bottom: 1.75rem;
-            width: 26vw;
+            right: 3vw;
+            top: calc(var(--top) + 128vw);
+            bottom: auto;
+            width: 18vw;
         }
     }
 
     @keyframes rise {
         from {
-            transform: translateY(110%);
+            transform: translateY(40%);
+            opacity: 0;
         }
     }
 
     @keyframes slap {
         from {
             opacity: 0;
-            transform: scale(1.7) rotate(14deg);
+            transform: scale(1.4) rotate(8deg);
         }
     }
 </style>

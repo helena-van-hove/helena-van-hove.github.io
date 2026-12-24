@@ -1,19 +1,278 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
-const { frontmatter } = Astro.props;
+import Stamp from "../components/Stamp.astro";
+const { frontmatter, url } = Astro.props;
+
+// Imported here and not at the top: projects.js reads the posts, and the posts
+// use this layout.
+const { projects } = await import("../data/projects.js");
+const index = projects.findIndex((project) => project.url === url);
+const color = projects[index]?.color ?? "var(--pink)";
+const next = projects[(index + 1) % projects.length];
+
+const date = new Date(frontmatter.pubDate).toLocaleDateString("en-GB", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+});
 ---
 
-<BaseLayout pageTitle={frontmatter.title}>
-    <article class="prose">
-        <h1>{frontmatter.title}</h1>
-        <p>{frontmatter.pubDate.toString().slice(0, 10)}</p>
-        <p><em>{frontmatter.description}</em></p>
-        <p>Written by: {frontmatter.author}</p>
-        <img
-            src={frontmatter.image.url}
-            width="300"
-            alt={frontmatter.image.alt}
-        />
-        <slot />
+<BaseLayout pageTitle={`${frontmatter.title} | Helena Van Hove`} description={frontmatter.description}>
+    <article>
+        <header class="top" style={`--color:${color}`}>
+            <div class="intro">
+                <nav class="crumbs" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/projects/">Projects</a></li>
+                        <li><span aria-current="page">{frontmatter.title}</span></li>
+                    </ol>
+                </nav>
+                <h1>{frontmatter.title}</h1>
+                <p>{frontmatter.description}</p>
+            </div>
+            <div class="picture">
+                <Stamp
+                    src={frontmatter.image.url}
+                    alt={frontmatter.image.alt}
+                    ratio="15 / 8"
+                    eager
+                />
+            </div>
+        </header>
+
+        <div class="body">
+            <dl>
+                {frontmatter.label && <div><dt>Type</dt><dd>{frontmatter.label}</dd></div>}
+                <div><dt>Date</dt><dd>{date}</dd></div>
+                <div><dt>Made by</dt><dd>{frontmatter.author}</dd></div>
+                {frontmatter.tags && <div><dt>Tags</dt><dd>{frontmatter.tags.join(", ")}</dd></div>}
+            </dl>
+            <div class="text"><slot /></div>
+        </div>
     </article>
+
+    {
+        next && next.url !== url && (
+            <a class="next" href={next.href} style={`--color:${next.color}`}>
+                <span class="next-text">
+                    <span>Next project</span>
+                    <strong>{next.title}</strong>
+                </span>
+                <div class="photo">
+                    <Stamp src={next.image} ratio="15 / 8" />
+                </div>
+            </a>
+        )
+    }
 </BaseLayout>
+
+<script>
+    import "../scripts/color.js";
+</script>
+
+<style>
+    .top {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(2rem, 5vw, 5rem);
+        min-height: min(82svh, 48rem);
+        padding: 8rem var(--gutter) 5rem;
+        background: var(--color);
+    }
+
+    .intro {
+        display: grid;
+        justify-items: start;
+        gap: 1.5rem;
+    }
+
+    .crumbs ol {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .crumbs li {
+        display: flex;
+        align-items: center;
+        min-height: 2.75rem;
+    }
+
+    /* A dotted line leads from one step to the next */
+    .crumbs li + li::before {
+        content: "";
+        width: 1.5rem;
+        margin-inline: 0.65rem;
+        border-top: 2px dotted;
+    }
+
+    .crumbs a {
+        padding-block: 0.6rem;
+        text-underline-offset: 0.3em;
+    }
+
+    .crumbs a:hover {
+        text-decoration-thickness: 2px;
+    }
+
+    .crumbs [aria-current] {
+        font-weight: 600;
+    }
+
+    h1 {
+        max-width: 100%;
+        font-size: clamp(1.75rem, 3.75vw, 3.8rem);
+        overflow-wrap: break-word;
+    }
+
+    .intro p {
+        max-width: 36ch;
+        font-size: clamp(1.125rem, 1.6vw, 1.4rem);
+        line-height: 1.45;
+    }
+
+    .picture {
+        width: 100%;
+        max-width: 33rem;
+        justify-self: center;
+        rotate: 3deg;
+        transition: rotate 0.6s var(--bounce);
+    }
+
+    .picture:hover {
+        rotate: 0deg;
+    }
+
+    .body {
+        display: grid;
+        grid-template-columns: 14rem minmax(0, 1fr);
+        gap: 2.5rem clamp(2rem, 8vw, 8rem);
+        padding: clamp(3rem, 7vw, 6.5rem) var(--gutter);
+        background: #fffaf0;
+    }
+
+    dl {
+        display: grid;
+        align-content: start;
+        gap: 1.25rem;
+        margin: 0;
+    }
+
+    dl > div {
+        padding-bottom: 1.1rem;
+        border-bottom: 2px dotted;
+    }
+
+    dt {
+        font-size: 0.875rem;
+    }
+
+    dd {
+        margin: 0;
+        font-weight: 600;
+    }
+
+    /* Everything written in the .md file */
+    .text {
+        max-width: 62ch;
+        font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+        line-height: 1.7;
+    }
+
+    .text > :global(* + *) {
+        margin-top: 1.4em;
+    }
+
+    .text :global(h2) {
+        margin-top: 2em;
+        font-size: 1.9em;
+    }
+
+    .text :global(h3) {
+        margin-top: 1.75em;
+        font-size: 1.35em;
+    }
+
+    .text :global(:is(h2, h3) + *) {
+        margin-top: 0.75em;
+    }
+
+    .text :global(img) {
+        width: 100%;
+        height: auto;
+    }
+
+    .text :global(a) {
+        font-weight: 600;
+        text-underline-offset: 0.2em;
+    }
+
+    .text :global(:is(ul, ol)) {
+        padding-left: 1.3em;
+    }
+
+    .text :global(blockquote) {
+        margin-inline: 0;
+        font: 400 1.35em / 1.3 var(--font-display);
+    }
+
+    .next {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+        align-items: center;
+        gap: 2rem;
+        padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter);
+        background: var(--color);
+        text-decoration: none;
+    }
+
+    .next-text {
+        display: grid;
+        gap: 0.5rem;
+        font-weight: 600;
+    }
+
+    .next strong {
+        font: 400 clamp(2rem, 5vw, 4.5rem) / 1 var(--font-display);
+        overflow-wrap: break-word;
+    }
+
+    .next .photo {
+        transition: rotate 0.6s var(--bounce);
+    }
+
+    .next:hover .photo {
+        rotate: -3deg;
+    }
+
+    @media (max-width: 47.99rem) {
+        .top {
+            grid-template-columns: minmax(0, 1fr);
+            align-content: start;
+            min-height: 0;
+            padding: 6rem var(--gutter) 3rem;
+        }
+
+        .crumbs {
+            font-size: 0.9375rem;
+        }
+
+        .crumbs li + li::before {
+            width: 0.9rem;
+            margin-inline: 0.45rem;
+        }
+
+        .body,
+        .next {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        dl {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+</style>

@@ -1,5 +1,5 @@
 // Hero stamps: the background follows the active project, and the stamps
-// can be dragged around with a mouse. Phones use the native swipe strip.
+// can be dragged around with a mouse.
 const hero = document.querySelector('.hero');
 const stamps = [...hero.querySelectorAll('.stamps > li')];
 const isPhone = window.matchMedia('(max-width: 47.99rem)');
@@ -59,16 +59,3 @@ stamps.forEach((stamp) => {
     stamp.addEventListener('focusin', () => paint(stamp));
     stamp.addEventListener('focusout', () => paint(null));
 });
-
-// On phones the stamp in the middle of the strip sets the colour.
-const strip = hero.querySelector('.stamps');
-strip.addEventListener('scroll', () => {
-    if (!isPhone.matches) return;
-    const middle = window.innerWidth / 2;
-    const distance = (stamp) => {
-        const box = stamp.getBoundingClientRect();
-        return Math.abs(box.left + box.width / 2 - middle);
-    };
-    const active = stamps.reduce((a, b) => (distance(b) < distance(a) ? b : a));
-    paint(strip.scrollLeft < 20 ? null : active);
-}, { passive: true });

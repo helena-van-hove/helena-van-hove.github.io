@@ -1,8 +1,12 @@
 ---
+import Socials from "./Socials.astro";
+
 const links = [
+    // Only in the hamburger menu: on wide screens the logo leads home
+    { href: "/", label: "Home", menuOnly: true },
     { href: "/projects/", label: "Projects" },
     { href: "/about/", label: "About me" },
-    { href: "/photography/", label: "Photography" },
+    { href: "/art-station/", label: "Art Station" },
 ];
 const path = Astro.url.pathname.replace(/\/?$/, "/");
 ---
@@ -11,14 +15,40 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     <a class="logo" href="/" aria-label="Helena Van Hove, home">
         Helena<br />Van Hove
     </a>
-    <nav aria-label="Main">
-        {
-            links.map(({ href, label }) => (
-                <a href={href} aria-current={path === href ? "page" : undefined}>
-                    {label}
-                </a>
-            ))
-        }
+    <!-- Small screens: the button opens the nav as a popover that fills the
+         screen. The browser itself also closes it with Escape. -->
+    <button class="open" type="button" popovertarget="menu" aria-label="Open menu">
+        <span></span>
+    </button>
+    <nav id="menu" aria-label="Main" popover>
+        <div class="top">
+            <a class="logo" href="/" aria-label="Helena Van Hove, home">
+                Helena<br />Van Hove
+            </a>
+            <button
+                class="close"
+                type="button"
+                popovertarget="menu"
+                popovertargetaction="hide"
+                aria-label="Close menu"
+            >
+                <span></span>
+            </button>
+        </div>
+        <div class="links">
+            {
+                links.map(({ href, label, menuOnly }) => (
+                    <a
+                        href={href}
+                        class:list={{ "menu-only": menuOnly }}
+                        aria-current={path === href ? "page" : undefined}
+                    >
+                        {label}
+                    </a>
+                ))
+            }
+        </div>
+        <div class="paper perforated"><Socials /></div>
     </nav>
 </header>
 
@@ -46,12 +76,32 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
         rotate: 3deg;
     }
 
+    /* Wide screens: the popover is just a row of links in the header */
     nav {
+        position: static;
+        display: block;
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        border: 0;
+        background: none;
+        color: inherit;
+    }
+
+    .links {
         display: flex;
         gap: clamp(0.6rem, 3vw, 2.5rem);
     }
 
-    nav a {
+    button,
+    .top,
+    .paper {
+        display: none;
+    }
+
+    .links a {
         display: grid;
         align-items: center;
         min-height: 2.75rem;
@@ -63,8 +113,190 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
         transition: background-size 0.35s var(--smooth);
     }
 
-    nav a:hover,
-    nav a[aria-current] {
-        background-size: 100% 2px;
+    @media (min-width: 56rem) {
+        /* A bit away from the right edge */
+        nav {
+            margin-right: clamp(2rem, 5vw, 6rem);
+        }
+
+        .links a:hover,
+        .links a[aria-current] {
+            background-size: 100% 2px;
+        }
+
+        .links .menu-only {
+            display: none;
+        }
+    }
+
+    /* Phones and tablets: a hamburger that opens a menu over the whole screen */
+    @media (max-width: 55.99rem) {
+        /* The page behind the menu does not scroll along */
+        :global(html:has(#menu:popover-open)) {
+            overflow: hidden;
+        }
+
+        button {
+            display: grid;
+            place-items: center;
+            width: 3rem;
+            height: 3rem;
+            margin-right: -0.625rem;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        /* Three lines: the span and the two around it */
+        span,
+        span::before,
+        span::after {
+            width: 1.75rem;
+            height: 3px;
+            border-radius: 3px;
+            background: currentColor;
+        }
+
+        span {
+            position: relative;
+        }
+
+        span::before,
+        span::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            translate: 0 -0.5rem;
+        }
+
+        span::after {
+            translate: 0 0.5rem;
+        }
+
+        /* The two outer lines make a cross */
+        .close span {
+            background: none;
+        }
+
+        .close span::before {
+            translate: 0;
+            rotate: 45deg;
+        }
+
+        .close span::after {
+            translate: 0;
+            rotate: -45deg;
+        }
+
+        nav:not(:popover-open) {
+            display: none;
+        }
+
+        nav {
+            position: fixed;
+            inset: 0;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            width: 100%;
+            max-width: none;
+            height: 100dvh;
+            max-height: none;
+            overflow: hidden auto;
+            background: var(--aubergine);
+            color: var(--cream);
+        }
+
+        /* The menu spreads from the button, like the ink on the other buttons */
+        nav:popover-open {
+            animation: spread 0.6s var(--smooth);
+        }
+
+        /* In the same place as in the header itself */
+        .top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem var(--gutter);
+        }
+
+        .links {
+            display: grid;
+            align-content: center;
+            gap: 0;
+            padding-block: 1.5rem;
+        }
+
+        .links a {
+            min-height: clamp(4rem, 13svh, 7rem);
+            padding-inline: var(--gutter);
+            font: 400 clamp(1.9rem, min(10.5vw, 6svh), 3.5rem) / 1 var(--font-display);
+            /* The same drop of ink as on the buttons, see .button in global.css */
+            background: radial-gradient(
+                circle at 50% 100%,
+                var(--orange) var(--ink),
+                #0000 calc(var(--ink) + 0.5%)
+            );
+            transition:
+                --ink 0.5s var(--smooth),
+                color 0.25s,
+                text-indent 0.5s var(--bounce);
+        }
+
+        /* Dashes over the full width, like the tear line between two stamps */
+        .links a + a {
+            border-top: 2px dashed var(--cream);
+        }
+
+        .links a:last-child {
+            border-bottom: 2px dashed var(--cream);
+        }
+
+        /* Home stands apart from the pages */
+        .links .menu-only {
+            margin-bottom: 1.25rem;
+            color: var(--orange);
+        }
+
+        .links a[aria-current] {
+            text-decoration: underline 3px;
+            text-underline-offset: 0.2em;
+        }
+
+        /* On touch screens you see it while you press */
+        .links a:is(:active, :focus-visible) {
+            --ink: 101%;
+            color: var(--plum);
+            text-indent: 0.35em;
+        }
+
+        @media (hover: hover) {
+            .links a:hover {
+                --ink: 101%;
+                color: var(--plum);
+                text-indent: 0.35em;
+            }
+        }
+
+        /* A sheet of stamp paper at the bottom, with the holes only above */
+        .paper {
+            display: grid;
+            place-items: center;
+            margin: 0;
+            padding: calc(var(--hole) + 1.25rem) var(--gutter) 1.25rem;
+            --logo: var(--plum);
+            mask: radial-gradient(circle var(--hole) at 50% 0, #0000 96%, #000) 0 0 /
+                var(--step) 100% round no-repeat;
+        }
+    }
+
+    @keyframes spread {
+        from {
+            clip-path: circle(0 at calc(100% - 2.5rem) 2.5rem);
+        }
+        to {
+            clip-path: circle(150% at calc(100% - 2.5rem) 2.5rem);
+        }
     }
 </style>

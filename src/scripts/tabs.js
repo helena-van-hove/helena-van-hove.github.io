@@ -1,4 +1,3 @@
-// About page: show the panel of the chosen tab. Arrow keys move between the tabs.
 const folder = document.querySelector('.folder');
 const tabs = [...folder.querySelectorAll('[role="tab"]')];
 
@@ -9,7 +8,6 @@ function select(tab) {
         other.tabIndex = active ? 0 : -1;
         document.getElementById(other.getAttribute('aria-controls')).hidden = !active;
     });
-    // The folder takes the colour of its tab
     folder.style.setProperty('--folder', tab.style.getPropertyValue('--color'));
 }
 

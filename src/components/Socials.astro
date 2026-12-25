@@ -1,5 +1,4 @@
 ---
-// The social media logos, for the footer and the menu.
 const socials = [
     {
         name: "Behance",
@@ -24,7 +23,7 @@ const socials = [
 ];
 ---
 
-<ul aria-label="Social media">
+<ul class="social-links" aria-label="Social media">
     {
         socials.map(({ name, href, icon }) => (
             <li>
@@ -37,32 +36,3 @@ const socials = [
         ))
     }
 </ul>
-
-<style>
-    ul {
-        display: flex;
-        gap: 0.25rem;
-        padding: 0;
-        list-style: none;
-    }
-
-    a {
-        display: grid;
-        place-items: center;
-        width: 2.75rem;
-        height: 2.75rem;
-        color: var(--logo, var(--plum));
-        transition: rotate 0.4s var(--bounce), scale 0.4s var(--bounce);
-    }
-
-    a:hover {
-        rotate: -8deg;
-        scale: 1.12;
-    }
-
-    svg {
-        width: 1.75rem;
-        height: 1.75rem;
-        fill: currentColor;
-    }
-</style>

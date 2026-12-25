@@ -1,5 +1,4 @@
 ---
-// The round "Branded by Helena" ink mark.
 const { id = "postmark" } = Astro.props;
 ---
 
@@ -23,35 +22,3 @@ const { id = "postmark" } = Astro.props;
         d="M100 132C62 106 70 76 87 76c8 0 13 7 13 12 0-5 5-12 13-12 17 0 25 30-13 56Z"
     ></path>
 </svg>
-
-<style>
-    .postmark {
-        overflow: visible;
-    }
-
-    circle {
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 3.5;
-    }
-
-    text {
-        fill: currentColor;
-        font: 600 19px var(--font-body);
-    }
-
-    .heart {
-        fill: currentColor;
-    }
-
-    .ring {
-        transform-origin: 100px 100px;
-        animation: spin 24s linear infinite;
-    }
-
-    @keyframes spin {
-        to {
-            transform: rotate(1turn);
-        }
-    }
-</style>

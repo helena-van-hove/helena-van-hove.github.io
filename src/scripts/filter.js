@@ -1,4 +1,3 @@
-// Projects page: show only the projects with the chosen label.
 const buttons = [...document.querySelectorAll('.filters button')];
 const cards = [...document.querySelectorAll('.cards > li')];
 

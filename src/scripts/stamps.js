@@ -1,5 +1,3 @@
-// Hero stamps: the background follows the active project, and the stamps
-// can be dragged around with a mouse.
 const hero = document.querySelector('.hero');
 const stamps = [...hero.querySelectorAll('.stamps > li')];
 const isPhone = window.matchMedia('(max-width: 47.99rem)');
@@ -45,7 +43,6 @@ const makeDraggable = (stamp) => {
     window.addEventListener('pointerup', drop);
     window.addEventListener('pointercancel', drop);
 
-    // A drag should not open the project.
     stamp.addEventListener('click', (event) => {
         if (moved) event.preventDefault();
         moved = false;

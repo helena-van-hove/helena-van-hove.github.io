@@ -170,26 +170,97 @@ const email = "helena.van.hove@student.howest.be";
         }
     }
 
+    /* Two equal halves, so the email address stays on one line */
+    @media (max-width: 63.99rem) {
+        .postcard {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    /* Small windows and tablets: still a real postcard, only smaller */
     @media (max-width: 47.99rem) {
         .contact {
             min-height: 0;
         }
 
         .postcard {
-            grid-template-columns: minmax(0, 1fr);
+            width: min(100%, 40rem);
+        }
+
+        .message,
+        .address {
+            padding: 1.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.9rem, 5.6vw, 2.5rem);
+        }
+
+        .message p {
+            font-size: 0.9375rem;
         }
 
         .address {
-            background: linear-gradient(currentColor 0 0) 50% 0 /
-                calc(100% - 3rem) 2px no-repeat;
+            gap: 0.75rem;
+            background-size: 2px calc(100% - 3rem);
+        }
+
+        .postage {
+            width: 8rem;
+            margin-bottom: 1rem;
+        }
+
+        .to {
+            font-size: 1.75rem;
+        }
+
+        .email {
+            font-size: clamp(0.75rem, 2vw, 0.8125rem);
+        }
+
+        .status {
+            font-size: 0.8125rem;
+        }
+    }
+
+    /* Phones: the two halves below each other */
+    @media (max-width: 39.99rem) {
+        .postcard {
+            grid-template-columns: minmax(0, 1fr);
+            width: min(100%, 23rem);
+        }
+
+        h2 {
+            font-size: 2.5rem;
         }
 
         .message p {
             max-width: none;
+            font-size: 1rem;
         }
 
+        .address {
+            background-position: 50% 0;
+            background-size: calc(100% - 3rem) 2px;
+        }
+
+        /* The postmark sticks out on the left, so the photo moves a little to
+           the right to keep the two of them centred together */
         .postage {
-            width: 11rem;
+            justify-self: center;
+            width: 9.5rem;
+            translate: 17% 0;
+        }
+
+        .email {
+            font-size: 0.875rem;
+        }
+    }
+
+    /* Touch screens can't hover, so the postcard is straight from the start */
+    @media (max-width: 47.99rem), (hover: none) {
+        .postcard {
+            rotate: 0deg;
         }
     }
 </style>

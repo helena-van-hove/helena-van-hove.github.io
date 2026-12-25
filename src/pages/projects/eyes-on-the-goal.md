@@ -32,10 +32,13 @@ screens:
     - title: "Tickets"
       url: "/images/eyes-on-the-goal/tickets.webp"
       alt: "The end of the page in dark red, with a tickets button and a countdown of 33 days to the next designer."
+link:
+    text: "Visit the website"
+    url: "https://helena-van-hove.github.io/integratie_3/"
 # TODO: placeholder date, replace with the real project date
-pubDate: 2026-12-23
+pubDate: 2026-01-23
 tags: ["web", "interactive"]
 # Write the text below the line, with 4 spaces in front. An empty line starts a new paragraph.
-assignment: >
-implementation: >
+assignment: Integration of all courses. Creating a website for 1 fashion designer from antwerp.
+implementation: Out of all 6 choices, I chose Dirk Bikkembergs. He had an interesting relationship over football. So I created a little storytelling website where you have to help Dirk Bikkembergs before the start of a football game. Through this interactive website, the user gets educated about what makes Bikkemberg's fashion so special.
 ---

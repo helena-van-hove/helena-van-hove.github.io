@@ -9,6 +9,8 @@ const { projects } = await import("../data/projects.js");
 const index = projects.findIndex((project) => project.url === url);
 const color = projects[index]?.color ?? "var(--pink)";
 const next = projects[(index + 1) % projects.length];
+// Always the other colour, also after the last project
+const nextColor = color === "var(--cream)" ? "var(--pink)" : "var(--cream)";
 
 const date = new Date(frontmatter.pubDate).toLocaleDateString("en-GB", {
     month: "long",
@@ -36,16 +38,17 @@ const sections = [
             <h1>{frontmatter.title}</h1>
             {
                 frontmatter.embed ? (
-                    <figure class="embed">
+                    <figure class:list={["embed", { slides: frontmatter.embedSlides }]}>
                         <figcaption>
-                            <strong>Clickable prototype</strong>
+                            <strong>{frontmatter.embedSlides ? "Presentation" : "Clickable prototype"}</strong>
                             <span>{frontmatter.embedHint ?? "Click the buttons to explore it"}</span>
                         </figcaption>
                         <iframe
                             src={frontmatter.embed}
-                            title={`Clickable prototype of ${frontmatter.title}`}
-                            allowfullscreen
+                            title={`${frontmatter.embedSlides ? "Presentation" : "Clickable prototype"} of ${frontmatter.title}`}
+                            allowfullscreen={!frontmatter.embedSlides}
                         />
+                        {frontmatter.embedSlides && <div class="shield" />}
                     </figure>
                 ) : frontmatter.screens ? (
                     <div class="screens" tabindex="0" role="region" aria-label={`Screens of ${frontmatter.title}`}>
@@ -136,7 +139,7 @@ const sections = [
         </div>
 
         <dl class="perforated">
-            {frontmatter.label && <div><dt>Type</dt><dd>{frontmatter.label}</dd></div>}
+            {frontmatter.label && <div><dt>Type</dt><dd>{[frontmatter.label].flat().join(", ")}</dd></div>}
             <div><dt>Date</dt><dd>{date}</dd></div>
             <div><dt>Made by</dt><dd>{frontmatter.author}</dd></div>
             {frontmatter.tags && <div><dt>Tags</dt><dd>{frontmatter.tags.join(", ")}</dd></div>}
@@ -145,7 +148,7 @@ const sections = [
 
     {
         next && next.url !== url && (
-            <a class="next" href={next.href} style={`--color:${next.color}`}>
+            <a class="next" href={next.href} style={`--color:${nextColor}`}>
                 <span class="next-text">
                     <span>Next project</span>
                     <strong>{next.title}</strong>
@@ -161,6 +164,7 @@ const sections = [
 <script>
     import "../scripts/color.js";
     import "../scripts/loops.js";
+    import "../scripts/slides.js";
 </script>
 
 <style>
@@ -280,6 +284,36 @@ const sections = [
         width: 100%;
         min-height: 0;
         border: 0;
+    }
+
+    /* Slides are landscape, so the frame follows their shape */
+    .embed.slides {
+        position: relative;
+        height: auto;
+    }
+
+    /* Lies over the slides so nobody can reach the sound button of the videos.
+       The gap at the bottom leaves Figma's own arrows clickable. */
+    .shield {
+        --gap-left: calc(50% - 62px);
+        --gap-right: calc(50% + 62px);
+        --gap-top: calc(100% - 92px);
+        --gap-bottom: calc(100% - 62px);
+
+        position: absolute;
+        inset: auto 0 0;
+        aspect-ratio: 16 / 10;
+        clip-path: polygon(
+            0 0, 100% 0, 100% 100%, 0 100%,
+            0 var(--gap-bottom), var(--gap-right) var(--gap-bottom),
+            var(--gap-right) var(--gap-top), var(--gap-left) var(--gap-top),
+            var(--gap-left) var(--gap-bottom), 0 var(--gap-bottom)
+        );
+    }
+
+    .embed.slides iframe {
+        flex: none;
+        aspect-ratio: 16 / 10;
     }
 
     /* Always visible, so it is clear that there is more to see */
@@ -458,7 +492,7 @@ const sections = [
     }
 
     .text .button {
-        /* The drop of ink is orange, and so are some of the posts */
+        /* The posts are cream and pink only, so no orange drop of ink here */
         --orange: var(--paper-white);
         margin-top: 1.75rem;
     }

@@ -31,7 +31,7 @@ const filters = ["All", "Visual Design", "Motion/3D", "UX/UI", "Code"];
                 projects.map((project) => (
                     <li
                         id={project.slug}
-                        data-label={project.label}
+                        data-labels={JSON.stringify(project.labels)}
                         style={`--color:${project.color}`}
                     >
                         <a class="photo" href={project.href}>

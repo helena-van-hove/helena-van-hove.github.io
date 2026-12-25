@@ -5,7 +5,7 @@ import { projects } from "../data/projects.js";
 
 // The three stamps around the photo, by project title. A title without a post
 // in src/pages/projects shows an empty stamp until that post exists.
-const picks = ["Wie zoekt die vindt", "The duck store", "A healing journey"].map((title) => ({
+const picks = ["Wie zoekt die vindt", "The duck race", "A healing journey"].map((title) => ({
     title,
     ...projects.find((project) => project.title === title),
 }));

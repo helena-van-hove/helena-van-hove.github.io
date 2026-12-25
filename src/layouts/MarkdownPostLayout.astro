@@ -34,14 +34,83 @@ const sections = [
                 </ol>
             </nav>
             <h1>{frontmatter.title}</h1>
-            <div class="picture">
-                <Stamp
-                    src={frontmatter.image.url}
-                    alt={frontmatter.image.alt}
-                    ratio="15 / 8"
-                    eager
-                />
-            </div>
+            {
+                frontmatter.embed ? (
+                    <figure class="embed">
+                        <figcaption>
+                            <strong>Clickable prototype</strong>
+                            <span>{frontmatter.embedHint ?? "Click the buttons to explore it"}</span>
+                        </figcaption>
+                        <iframe
+                            src={frontmatter.embed}
+                            title={`Clickable prototype of ${frontmatter.title}`}
+                            allowfullscreen
+                        />
+                    </figure>
+                ) : frontmatter.screens ? (
+                    <div class="screens" tabindex="0" role="region" aria-label={`Screens of ${frontmatter.title}`}>
+                        {frontmatter.screens.map((screen, i) => (
+                            <figure>
+                                <figcaption>{screen.title}</figcaption>
+                                {screen.video && (
+                                    <video
+                                        src={screen.video}
+                                        poster={screen.poster}
+                                        aria-label={screen.alt}
+                                        width="1280"
+                                        height="720"
+                                        preload="none"
+                                        loop={screen.loop}
+                                        muted={screen.loop}
+                                        controls
+                                        playsinline
+                                    />
+                                )}
+                                {(screen.images ?? (screen.url ? [screen] : [])).map(({ url, alt }) => (
+                                    <img class:list={{ narrow: screen.narrow }} src={url} alt={alt} loading={i > 1 ? "lazy" : "eager"} />
+                                ))}
+                                {screen.phones && (
+                                    <div class="phones">
+                                        {screen.phones.map(({ url, alt, scroll, video, poster }) => (
+                                            <div class="phone">
+                                                {video ? (
+                                                    <video
+                                                        src={video}
+                                                        poster={poster}
+                                                        aria-label={alt}
+                                                        width="476"
+                                                        height="1120"
+                                                        preload="none"
+                                                        loop
+                                                        muted
+                                                        controls
+                                                        playsinline
+                                                    />
+                                                ) : scroll ? (
+                                                    <div class="long" tabindex="0" role="region" aria-label={alt}>
+                                                        <img src={url} alt={alt} loading="lazy" />
+                                                    </div>
+                                                ) : (
+                                                    <img src={url} alt={alt} loading="lazy" />
+                                                )}
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </figure>
+                        ))}
+                    </div>
+                ) : (
+                    <div class="picture">
+                        <Stamp
+                            src={frontmatter.image.url}
+                            alt={frontmatter.image.alt}
+                            ratio="15 / 8"
+                            eager
+                        />
+                    </div>
+                )
+            }
             <div class="text">
                 <slot />
                 {
@@ -58,6 +127,11 @@ const sections = [
                         </section>
                     ))
                 }
+                {frontmatter.link && (
+                    <a class="button" href={frontmatter.link.url} target="_blank" rel="noopener">
+                        {frontmatter.link.text}
+                    </a>
+                )}
             </div>
         </div>
 
@@ -86,6 +160,7 @@ const sections = [
 
 <script>
     import "../scripts/color.js";
+    import "../scripts/loops.js";
 </script>
 
 <style>
@@ -162,6 +237,181 @@ const sections = [
         rotate: 0deg;
     }
 
+    /* The end result: the pages below each other in a box with its own scroll.
+       At the end of the box the page itself scrolls on. */
+    .screens {
+        grid-area: picture;
+        align-self: start;
+        height: min(72svh, 40rem);
+        overflow-y: auto;
+        border: 0.6rem solid var(--paper-white);
+        background: var(--paper-white);
+        box-shadow: 0 0.6rem 1.4rem rgb(82 3 69 / 0.28);
+    }
+
+    /* A clickable prototype from Figma, in the same frame. */
+    .embed {
+        grid-area: picture;
+        align-self: start;
+        display: flex;
+        flex-direction: column;
+        height: min(72svh, 40rem);
+        margin: 0;
+        border: 0.6rem solid var(--paper-white);
+        background: var(--paper-white);
+        box-shadow: 0 0.6rem 1.4rem rgb(82 3 69 / 0.28);
+    }
+
+    .embed figcaption {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0 1rem;
+        padding: 0.1rem 0.4rem 0.5rem;
+        font-size: 0.9375rem;
+    }
+
+    .embed strong {
+        font-weight: 600;
+    }
+
+    .embed iframe {
+        flex: 1;
+        width: 100%;
+        min-height: 0;
+        border: 0;
+    }
+
+    /* Always visible, so it is clear that there is more to see */
+    .screens::-webkit-scrollbar {
+        width: 0.75rem;
+    }
+
+    .screens::-webkit-scrollbar-thumb {
+        border: 0.2rem solid var(--paper-white);
+        border-radius: 1rem;
+        background: var(--plum);
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+        .screens {
+            scrollbar-color: var(--plum) var(--paper-white);
+        }
+    }
+
+    .screens:focus-visible {
+        outline: 3px solid var(--plum);
+        outline-offset: 3px;
+    }
+
+    .screens figure {
+        margin: 0;
+    }
+
+    .screens figcaption {
+        position: sticky;
+        top: -1px;
+        z-index: 1;
+        padding: 0.1rem 0.4rem 0.5rem;
+        /* Its own layer, so no hairline of a video shows around it */
+        box-shadow: 0 0 0 2px var(--paper-white);
+        will-change: transform;
+        background: var(--paper-white);
+        font-size: 0.9375rem;
+        font-weight: 600;
+    }
+
+    .screens figure + figure figcaption {
+        padding-top: 0.9rem;
+    }
+
+    .screens :is(img, video) {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    /* A tall, small picture would fill the whole box */
+    .screens img.narrow {
+        width: min(60%, 16rem);
+        margin-inline: auto;
+    }
+
+    .screens figure > img + img {
+        margin-top: 0.6rem;
+    }
+
+    .phones {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 15rem));
+        justify-content: space-evenly;
+        gap: clamp(1rem, 2vw, 2rem) 1rem;
+        padding: 1.5rem clamp(0.5rem, 1.5vw, 1.5rem) 2rem;
+    }
+
+    /* The phone is drawn around the screen: a dark case, a button and a camera */
+    .phone {
+        position: relative;
+        padding: 0.4rem;
+        border-radius: 1.9rem;
+        background: #1c181b;
+        box-shadow: 0 0.6rem 1.2rem rgb(82 3 69 / 0.3);
+    }
+
+    .phone:only-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: min(100%, 15rem);
+    }
+
+    .phone::before {
+        content: "";
+        position: absolute;
+        top: 22%;
+        right: -0.15rem;
+        width: 0.2rem;
+        height: 11%;
+        border-radius: 0.2rem;
+        background: #1c181b;
+    }
+
+    .phone::after {
+        content: "";
+        position: absolute;
+        top: 0.85rem;
+        left: 50%;
+        width: 0.65rem;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #1c181b;
+        translate: -50%;
+    }
+
+    .phone > * {
+        aspect-ratio: 393 / 846;
+        border-radius: 1.5rem;
+    }
+
+    .phone > video {
+        aspect-ratio: 476 / 1120;
+    }
+
+    .phone > img {
+        object-fit: cover;
+        object-position: top;
+    }
+
+    /* A page that is longer than the phone scrolls inside it */
+    .long {
+        overflow-y: auto;
+        scrollbar-width: none;
+    }
+
+    .long:focus-visible {
+        outline: 3px solid var(--orange);
+        outline-offset: 2px;
+    }
+
     /* Everything written in the .md file, as large as the text on the other pages */
     .text {
         grid-area: text;
@@ -207,6 +457,12 @@ const sections = [
         font: 400 1.35em / 1.3 var(--font-display);
     }
 
+    .text .button {
+        /* The drop of ink is orange, and so are some of the posts */
+        --orange: var(--paper-white);
+        margin-top: 1.75rem;
+    }
+
     /* Assignment and Implementation, with a dashed line in between */
     .text > section + section {
         margin-top: 1.5rem;
@@ -216,6 +472,10 @@ const sections = [
 
     .text > :global(p + section) {
         margin-top: 1.75rem;
+    }
+
+    .text > section:first-child {
+        margin-top: 0.75rem;
     }
 
     .text section h2 {
@@ -301,6 +561,11 @@ const sections = [
         .text,
         .picture {
             max-width: none;
+        }
+
+        .screens,
+        .embed {
+            height: 60svh;
         }
 
         .text {

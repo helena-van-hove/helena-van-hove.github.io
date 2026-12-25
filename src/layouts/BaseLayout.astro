@@ -3,6 +3,7 @@ import "../styles/global.css";
 import { Font } from "astro:assets";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import Loader from "../components/Loader.astro";
 
 const {
     pageTitle,
@@ -22,8 +23,19 @@ const {
         <Font cssVariable="--font-display" preload />
         <Font cssVariable="--font-body" />
         <Font cssVariable="--font-signature" />
+        <script is:inline>
+            try {
+                const [visit] = performance.getEntriesByType("navigation");
+                if (visit?.type === "reload" || !sessionStorage.getItem("visited")) {
+                    document.documentElement.classList.add("loading");
+                    setTimeout(() => document.documentElement.classList.remove("loading"), 7000);
+                }
+                sessionStorage.setItem("visited", "yes");
+            } catch {}
+        </script>
     </head>
     <body>
+        <Loader />
         <Header />
         <main>
             <slot />
@@ -31,3 +43,7 @@ const {
         <Footer />
     </body>
 </html>
+
+<script>
+    import "../scripts/ink.js";
+</script>

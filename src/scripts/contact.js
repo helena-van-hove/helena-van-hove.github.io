@@ -1,4 +1,3 @@
-// Contact postcard: copy the address, and leave ink marks on the table.
 const contact = document.querySelector('.contact');
 const copyButton = contact.querySelector('.copy');
 const status = contact.querySelector('.status');

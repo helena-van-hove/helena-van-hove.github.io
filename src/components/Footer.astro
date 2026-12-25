@@ -5,29 +5,5 @@ import Socials from "./Socials.astro";
 <footer>
     <div class="socials"><Socials /></div>
     <p>© {new Date().getFullYear()} Helena Van Hove</p>
-    <p>Designed, coded and stamped by hand.</p>
+    <p>Designed, coded and stamped with a lack of sleep...</p>
 </footer>
-
-<style>
-    footer {
-        position: relative;
-        z-index: 2;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 0.25rem 2rem;
-        padding: 1.25rem var(--gutter);
-        background: var(--aubergine);
-        color: var(--cream);
-        font-size: 0.875rem;
-    }
-
-    /* The logos stand on top of the bar, over the end of the page, so the bar
-       stays thin. Every page keeps --socials free at the bottom for them. */
-    .socials {
-        position: absolute;
-        /* The links are wider than the logos: line up the first logo with the text */
-        left: calc(var(--gutter) - 0.5rem);
-        bottom: calc(100% + 0.75rem);
-    }
-</style>

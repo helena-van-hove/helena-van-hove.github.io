@@ -1,5 +1,3 @@
-// Short silent loops play by themselves while they are in view. Visitors who
-// prefer less motion start them with the play button.
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (!calm) {

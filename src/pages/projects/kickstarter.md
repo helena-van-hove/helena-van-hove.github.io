@@ -12,6 +12,9 @@ image:
 # TODO: placeholder date, replace with the real project date
 pubDate: 2026-12-23
 tags: ["campaign", "product"]
+# Write the text below the line, with 4 spaces in front. An empty line starts a new paragraph.
+assignment: >
+implementation: >
 ---
 All in one! This Kickstarter project shows a bright orange multi-tool with several tools folding out of a single handle, including a ruler.
 

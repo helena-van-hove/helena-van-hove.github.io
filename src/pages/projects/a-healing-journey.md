@@ -12,6 +12,9 @@ image:
 # TODO: placeholder date, replace with the real project date
 pubDate: 2026-12-23
 tags: ["ux", "research", "case study"]
+# Write the text below the line, with 4 spaces in front. An empty line starts a new paragraph.
+assignment: >
+implementation: >
 ---
 On a generational spaceship, designed for journeys lasting hundreds of years, multiple generations live and die onboard before the ship reaches its final destination.
 

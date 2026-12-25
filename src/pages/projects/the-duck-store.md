@@ -12,6 +12,9 @@ image:
 # TODO: placeholder date, replace with the real project date
 pubDate: 2026-12-23
 tags: ["web", "3d", "webshop"]
+# Write the text below the line, with 4 spaces in front. An empty line starts a new paragraph.
+assignment: >
+implementation: >
 ---
 The duck race! This page for The Duck Store invites visitors to sign up for a race at the Blauwbrug in Amsterdam.
 

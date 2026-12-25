@@ -12,6 +12,9 @@ image:
 # TODO: placeholder date, replace with the real project date
 pubDate: 2026-12-23
 tags: ["game", "web"]
+# Write the text below the line, with 4 spaces in front. An empty line starts a new paragraph.
+assignment: >
+implementation: >
 ---
 Alpaca Clicker is a Dutch-language clicker game with one goal: take care of Bolleke as well as you can.
 

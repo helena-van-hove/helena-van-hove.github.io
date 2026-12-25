@@ -12,6 +12,9 @@ image:
 # TODO: placeholder date, replace with the real project date
 pubDate: 2026-12-23
 tags: ["ux", "case study"]
+# Write the text below the line, with 4 spaces in front. An empty line starts a new paragraph.
+assignment: >
+implementation: >
 ---
 Red means rest! is a UX project that helps humans and ladybugs coexist more easily in cities, with a streetlight that makes people slow down with their car.
 

@@ -12,6 +12,9 @@ image:
 # TODO: placeholder date, replace with the real project date
 pubDate: 2026-12-23
 tags: ["web", "typography"]
+# Write the text below the line, with 4 spaces in front. An empty line starts a new paragraph.
+assignment: >
+implementation: >
 ---
 Typography in print, motion design and branding. This website is for the first edition of Type01's typography conference in London, a packed two-day program of presentations and discussions with type designers and typographers from around the world.
 

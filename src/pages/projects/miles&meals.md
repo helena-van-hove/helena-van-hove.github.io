@@ -12,7 +12,8 @@ image:
 # TODO: placeholder date, replace with the real project date
 pubDate: 2026-05-03
 tags: ["web", "branding"]
+# Write the text below the line, with 4 spaces in front. An empty line starts a new paragraph.
+assignment: >
+    Develop a brand-new identity for Miles & Meals, a food box company that brings regional specialties from every corner of the globe to customers' doors. First, establish the core of the brand in a brandboard. Then expand it into a full app with multiple pages.
+implementation: >
 ---
-Missing something in a dish? You reach for herbs, which complete food.
-
-Every region has its own unique herb mix that evokes local flavours and memories. Miles & Meals celebrates those authentic, rooted tastes by bringing food and travel together.

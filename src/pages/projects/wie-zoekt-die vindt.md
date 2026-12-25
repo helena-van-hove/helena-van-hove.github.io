@@ -12,6 +12,9 @@ image:
 # TODO: placeholder date, replace with the real project date
 pubDate: 2026-12-23
 tags: ["illustration", "interactive"]
+# Write the text below the line, with 4 spaces in front. An empty line starts a new paragraph.
+assignment: >
+implementation: >
 ---
 "Ik ben op zoek naar mijn vriendin Cleo." In Wie zoekt, die vindt, a worried character is looking for their friend Cleo.
 

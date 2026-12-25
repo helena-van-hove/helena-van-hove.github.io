@@ -15,6 +15,12 @@ const date = new Date(frontmatter.pubDate).toLocaleDateString("en-GB", {
     year: "numeric",
     timeZone: "UTC",
 });
+
+const paragraphs = (text) => (text ?? "").split("\n").filter((line) => line.trim());
+const sections = [
+    { title: "Assignment", text: paragraphs(frontmatter.assignment) },
+    { title: "Implementation", text: paragraphs(frontmatter.implementation) },
+];
 ---
 
 <BaseLayout pageTitle={`${frontmatter.title} | Helena Van Hove`} description={frontmatter.description}>
@@ -36,7 +42,23 @@ const date = new Date(frontmatter.pubDate).toLocaleDateString("en-GB", {
                     eager
                 />
             </div>
-            <div class="text"><slot /></div>
+            <div class="text">
+                <slot />
+                {
+                    sections.map(({ title, text }) => (
+                        <section>
+                            <h2>{title}</h2>
+                            <Fragment>
+                                {text.length > 0 ? (
+                                    text.map((paragraph) => <p>{paragraph}</p>)
+                                ) : (
+                                    <p>Coming soon.</p>
+                                )}
+                            </Fragment>
+                        </section>
+                    ))
+                }
+            </div>
         </div>
 
         <dl class="perforated">
@@ -183,6 +205,26 @@ const date = new Date(frontmatter.pubDate).toLocaleDateString("en-GB", {
     .text :global(blockquote) {
         margin-inline: 0;
         font: 400 1.35em / 1.3 var(--font-display);
+    }
+
+    /* Assignment and Implementation, with a dashed line in between */
+    .text > section + section {
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 2px dashed;
+    }
+
+    .text > :global(p + section) {
+        margin-top: 1.75rem;
+    }
+
+    .text section h2 {
+        margin: 0 0 0.6rem;
+        font-size: clamp(1.25rem, 1.75vw, 1.625rem);
+    }
+
+    .text section p + p {
+        margin-top: 1em;
     }
 
     /* The facts are a strip of stamps with tear lines in between */

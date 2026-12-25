@@ -7,7 +7,7 @@ buttons.forEach((button) => {
         const { filter } = button.dataset;
         buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
         cards.forEach((card) => {
-            card.hidden = filter !== 'All' && card.dataset.label !== filter;
+            card.hidden = filter !== 'All' && !JSON.parse(card.dataset.labels).includes(filter);
         });
     });
 });

@@ -1,7 +1,7 @@
 // All projects, for the home page, the projects page and the project posts.
 // Every post in src/pages/projects with a `label` is a project. To change one,
 // edit its post. Pictures live in public/images.
-const colors = ['var(--pink)', 'var(--orange)', 'var(--cream)'];
+const colors = ['var(--cream)', 'var(--pink)'];
 
 export const projects = Object.values(import.meta.glob('../pages/projects/*.md', { eager: true }))
     .filter(({ frontmatter }) => frontmatter.label)
@@ -12,7 +12,9 @@ export const projects = Object.values(import.meta.glob('../pages/projects/*.md',
         url,
         href: `${encodeURI(url)}/`,
         title: frontmatter.title,
-        label: frontmatter.label,
+        // One label, or several: label: ["Code", "UX/UI"]
+        labels: [frontmatter.label].flat(),
+        label: [frontmatter.label].flat().join(', '),
         image: frontmatter.image.url,
         alt: frontmatter.image.alt,
         text: frontmatter.description,

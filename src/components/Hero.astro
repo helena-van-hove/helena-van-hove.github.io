@@ -5,7 +5,7 @@ import { projects } from "../data/projects.js";
 
 // The three stamps around the photo, by project title. A title without a post
 // in src/pages/projects shows an empty stamp until that post exists.
-const picks = ["Wie zoekt die vindt", "The duck store", "A healing journey"].map((title) => ({
+const picks = ["Wie zoekt die vindt", "The duck race", "A healing journey"].map((title) => ({
     title,
     ...projects.find((project) => project.title === title),
 }));
@@ -24,28 +24,31 @@ const picks = ["Wie zoekt die vindt", "The duck store", "A healing journey"].map
         experiences.
     </p>
 
-    <ul class="stamps" aria-label="Selected work">
-        {
-            picks.map((project, i) => (
-                <li style={`--i:${i}`} data-color="var(--pink)">
-                    <a
-                        class="photo"
-                        href={project.href ?? "/projects/"}
-                        draggable="false"
-                    >
-                        <Stamp
-                            src={project.image}
-                            alt={project.alt}
-                            title={project.title}
-                            kind={project.label}
-                            ratio="15 / 8"
-                            eager
-                        />
-                    </a>
-                </li>
-            ))
-        }
-    </ul>
+    <div class="work">
+        <h2>Selected work</h2>
+        <ul class="stamps" aria-label="Selected work">
+            {
+                picks.map((project, i) => (
+                    <li style={`--i:${i}`} data-color="var(--pink)">
+                        <a
+                            class="photo"
+                            href={project.href ?? "/projects/"}
+                            draggable="false"
+                        >
+                            <Stamp
+                                src={project.image}
+                                alt={project.alt}
+                                title={project.title}
+                                kind={project.label}
+                                ratio="15 / 8"
+                                eager
+                            />
+                        </a>
+                    </li>
+                ))
+            }
+        </ul>
+    </div>
 
     <img
         class="me"
@@ -214,7 +217,9 @@ const picks = ["Wie zoekt die vindt", "The duck store", "A healing journey"].map
         animation: slap 0.6s var(--bounce) 0.8s backwards;
     }
 
-    .hint {
+    /* The title of the stamps is only visible on phones */
+    .hint,
+    .work h2 {
         display: none;
     }
 
@@ -318,45 +323,104 @@ const picks = ["Wie zoekt die vindt", "The duck store", "A healing journey"].map
         }
     }
 
-    /* Phones: title, text and stamps below each other, without the photo.
-       The text takes the full width, the stamps a bit less. */
+    /* Phones: the text next to the photo, and below them the stamps on their
+       own pink sheet. The edge of that sheet hides the end of the photo. */
     @media (max-width: 47.99rem) {
         .hero {
+            display: grid;
+            grid-template: "title title" "text photo" 1fr "mark photo" "work work" / 43% 1fr;
             height: auto;
             min-height: 0;
-            padding: 5.75rem var(--gutter) 3rem;
+            padding: 5.75rem var(--gutter) 0;
             background-size: 16vw 100%;
             background-image: linear-gradient(90deg, var(--base) 50%, var(--stripe) 0);
         }
 
         h1,
         .intro,
+        .me,
+        .mark,
         .stamps,
         li:nth-child(n) {
             position: static;
-            width: 100%;
             translate: none;
         }
 
-        .intro {
-            margin-block: 1.5rem 2rem;
-            font-size: 1.375rem;
+        h1 {
+            grid-area: title;
+            width: 100%;
         }
 
+        .intro {
+            grid-area: text;
+            width: auto;
+            margin-top: 1.75rem;
+            font-size: clamp(1rem, 4.6vw, 1.625rem);
+        }
+
+        .me {
+            grid-area: photo;
+            justify-self: end;
+            width: 60vw;
+            height: auto;
+            /* The empty right side of the picture may leave the screen, the
+               lower end lies behind the pink sheet */
+            margin: 1.25rem -12vw -16vw 0;
+        }
+
+        .mark {
+            grid-area: mark;
+            align-self: end;
+            width: 24vw;
+            margin-block: 1rem 2.5rem;
+            rotate: -12deg;
+        }
+
+        .work {
+            --hole: 0.6rem;
+            grid-area: work;
+            position: relative;
+            z-index: 2;
+            margin-inline: calc(var(--gutter) * -1);
+            padding: 3.75rem var(--gutter) 5rem;
+            background: var(--pink);
+        }
+
+        /* The strip of stamp paper between the two parts */
+        .work::before {
+            --step: calc(var(--hole) * 3.2);
+            content: "";
+            position: absolute;
+            inset: calc(var(--hole) * -2) 0 auto;
+            height: calc(var(--hole) * 4);
+            background: var(--paper-white);
+            mask:
+                radial-gradient(circle var(--hole) at 50% 0, #0000 96%, #000) 0 0 /
+                    var(--step) 51% round no-repeat,
+                radial-gradient(circle var(--hole) at 50% 100%, #0000 96%, #000) 0 100% /
+                    var(--step) 51% round no-repeat;
+        }
+
+        .work h2 {
+            display: block;
+            font-size: clamp(1.75rem, 8.5vw, 3rem);
+        }
+
+        /* Stuck on loosely, left and right in turn */
         .stamps {
             display: grid;
-            grid-template-columns: 80%;
-            justify-content: center;
-            gap: 1.5rem;
+            gap: 1rem;
+            margin-top: 1.5rem;
         }
 
         li:nth-child(n) {
-            --tilt: 0deg;
+            --tilt: -3deg;
+            width: 70%;
         }
 
-        .me,
-        .mark {
-            display: none;
+        li:nth-child(even) {
+            --tilt: 3deg;
+            justify-self: end;
         }
     }
 
